@@ -1,0 +1,13 @@
+# payment-terms_guideline_f
+
+| Anforderung                                                                                                                                                           | Wingman   | Mistral   | Llama3.1   | Qwen3   | Musterlösung   |
+|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------|:----------|:----------|:-----------|:--------|:---------------|
+| 1. Confirm whether guideline/written procedure governing Customer Payment Terms exists.                                                                               | Erfüllt   | Erfüllt   | Erfüllt    | Erfüllt | Erfüllt        |
+| 2a. Allowed standard payment terms and conditions are defined and listed along with details under what circumstances the terms apply.                                 | Erfüllt   | Erfüllt   | Erfüllt    | Erfüllt | Teilweise      |
+| 2b. Exceptions to the standard payment terms are clearly stipulated including definition of what is considered an exception and what are allowed exceptions (if any). | Teilweise | Erfüllt   | Erfüllt    | Erfüllt | Erfüllt        |
+| 2c. Approval requirements and approvers are clearly defined for each exception.                                                                                       | Erfüllt   | Erfüllt   | Erfüllt    | Erfüllt | Erfüllt        |
+| 2d. Roles and responsibilities and proper 4-eyes principle are clearly articulated for each critical part (named under a).                                            | Teilweise | Erfüllt   | Erfüllt    | Erfüllt | Nicht erfüllt  |
+| 3. Guideline/written procedure is in line with the BG rules, if any apply.                                                                                            | Erfüllt   | Erfüllt   | Erfüllt    | Erfüllt | Erfüllt        |
+| 4. Guideline/written procedure has been reviewed regularly (at least once a year) and document changes along with update dates are tracked with a version control.    | Erfüllt   | Erfüllt   | Erfüllt    | Erfüllt | Erfüllt        |
+| 5. The updated guideline/written procedure was signed-off by appropriate personnel.                                                                                   | Teilweise | Erfüllt   | Erfüllt    | Erfüllt | Erfüllt        |
+| 6. After sign-off, guideline/written procedure was provided to relevant employees in a timely manner along with effective date of the change.                         | Erfüllt   | Erfüllt   | Erfüllt    | Erfüllt | Erfüllt        |

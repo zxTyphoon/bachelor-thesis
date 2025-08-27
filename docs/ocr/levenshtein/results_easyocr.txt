@@ -1,0 +1,28 @@
+credit-limit_guideline.txt: Levenshtein = 327, rel. Levenshtein = 0.0906, Truth-Länge = 3611, OCR-Länge = 3603
+credit-limit_guideline_f.txt: Levenshtein = 333, rel. Levenshtein = 0.0905, Truth-Länge = 3680, OCR-Länge = 3668
+credit-limit_guideline_flowchart.txt: Levenshtein = 443, rel. Levenshtein = 0.1524, Truth-Länge = 2907, OCR-Länge = 2935
+credit-limit_guideline_flowchart_f.txt: Levenshtein = 399, rel. Levenshtein = 0.1388, Truth-Länge = 2875, OCR-Länge = 2898
+payment-terms_guideline.txt: Levenshtein = 394, rel. Levenshtein = 0.0978, Truth-Länge = 4027, OCR-Länge = 4027
+payment-terms_guideline_f.txt: Levenshtein = 379, rel. Levenshtein = 0.0994, Truth-Länge = 3814, OCR-Länge = 3812
+payment-terms_guideline_flowchart.txt: Levenshtein = 418, rel. Levenshtein = 0.1106, Truth-Länge = 3779, OCR-Länge = 3790
+payment-terms_guideline_flowchart_f.txt: Levenshtein = 397, rel. Levenshtein = 0.1117, Truth-Länge = 3553, OCR-Länge = 3562
+purchasing_guideline.txt: Levenshtein = 414, rel. Levenshtein = 0.1151, Truth-Länge = 3598, OCR-Länge = 3649
+purchasing_guideline_f.txt: Levenshtein = 415, rel. Levenshtein = 0.1158, Truth-Länge = 3585, OCR-Länge = 3635
+purchasing_guideline_flowchart.txt: Levenshtein = 682, rel. Levenshtein = 0.2453, Truth-Länge = 2780, OCR-Länge = 2852
+purchasing_guideline_flowchart_f.txt: Levenshtein = 683, rel. Levenshtein = 0.2460, Truth-Länge = 2776, OCR-Länge = 2849
+travel_policy.txt: Levenshtein = 423, rel. Levenshtein = 0.1142, Truth-Länge = 3705, OCR-Länge = 3705
+travel_policy_f.txt: Levenshtein = 408, rel. Levenshtein = 0.1148, Truth-Länge = 3555, OCR-Länge = 3554
+travel_policy_flowchart.txt: Levenshtein = 455, rel. Levenshtein = 0.1276, Truth-Länge = 3566, OCR-Länge = 3572
+travel_policy_flowchart_f.txt: Levenshtein = 427, rel. Levenshtein = 0.1245, Truth-Länge = 3431, OCR-Länge = 3436
+
+--- Statistiken (absolute Distanz) ---
+Durchschnitt: 437.31
+Median:       414.50
+Min:          327.00
+Max:          683.00
+
+--- Statistiken (relative Distanz, bezogen auf Truth-Länge) ---
+Durchschnitt: 0.1309
+Median:       0.1149
+Min:          0.0905
+Max:          0.2460

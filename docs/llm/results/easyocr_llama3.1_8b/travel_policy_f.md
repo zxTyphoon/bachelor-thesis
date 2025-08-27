@@ -1,0 +1,33 @@
+<!-- Modell: llama3.1:8b | OCR: easyocr -->
+**LLM-Modell:** llama3.1:8b
+
+**OCR-Tool:** easyocr
+
+**Prozessbeschreibung**
+
+Der Travel & Entertainment Policy regelt die zulässigen Reisekosten, Entertainment-Ausgaben sowie Budgets und Genehmigungsprozesse für alle Geschäftsreisen und Geschäftsessen weltweit. Die Policy umfasst Definitionen von erstattungsfähigen Reisekosten, Entertainment und Bewirtungen, wie auch Regeln und Limits. Die Verantwortlichkeiten liegen bei den Mitarbeitenden, Line Managers, Finance und der VP Bereichsleitung. Der Prozess umfasst die Einreichung von Reiseanträgen, Vorab-Genehmigung, Kosten-Limits-Check, Buchung, Durchführung der Reise, Spesenabrechnung & Belege, Prüfung & Auszahlung und Erstattung.
+
+**Vergleich mit dem Prüfschema**
+
+| Anforderung | Erfüllt/Teilweise/Nicht erfüllt | Begründung | Textzitat/Nachweis |
+| --- | --- | --- | --- |
+| 1. Confirm whether guideline / written procedure governing both Travel & Entertainment exists. | Erfüllt | Die Policy ist schriftlich festgelegt und wird von allen Mitarbeitenden weltweit angewendet. | "Travel & Entertainment Policy" |
+| 2a. A clear definition of reimbursable travel expenses, such as transportation, accommodation, food and other expenses. | Teilweise | Es fehlen einige Details zu Kosten für Diensthandy, Visum und Wäschekosten bei Reisen über 5 Nächte. | "Erstattungsfähige Reisekosten: Transport (Bahn; Flug; Taxi; Mietwagen), Unterkunft; Verpflegung; Parkgebühren..." |
+| 2b. Determination of the process of travel booking (e.g. whether employees are allowed to book themselves or whether this must be done through a central office/ defined travel agents). | Teilweise | Es wird empfohlen, Reisen über SAP Concur oder die zentrale Travel Agency zu buchen, aber es gibt Ausnahmefälle. | "Reisen sind grundsätzlich vorab über SAP Concur oder die zentrale Travel Agency zu buchen" |
+| 2c. Information/ limits on special situations, such as travel abroad or longer business trips (e.g. laundry, mobile phone reimbursements). | Teilweise | Es gibt Regeln für Längere Reisen über 5 Nächte und Auslandsreisen, aber es fehlen Details zu anderen Sonderkosten. | "Längere Reisen über 5 Nächte: Wäschekosten erstattungsfähig mit Beleg" |
+| 2d. Guidance on how to deal with changes or cancellations of trips and events. | Teilweise | Es wird empfohlen, Änderungen schriftlich zu begründen und Rückerstattung/Versicherung immer zu prüfen. | "StornolUmbuchungen: Änderungen müssen schriftlich begründet werden, Rückerstattung/Versicherung immer prüfen" |
+| 2e. Travel & Entertainment expense limits are set for different types of costs in order to keep expenses within limits. | Teilweise | Es gibt Regeln und Limits für verschiedene Kosten, aber es fehlen Details zu anderen Ausgaben. | "Key Rules & Limits: Flüge > 6 h: Economy Plus, Business nur mit VP Approval" |
+| 2f. Detailed instructions on how employees can submit their expenses, including a standardized claim format, the supporting documents and deadlines. | Teilweise | Es wird empfohlen, Spesenberichte über SAP Concur einzureichen, aber es fehlen Details zu Originalbelegen und Teilnehmendenlisten. | "Spesenberichte müssen spätestens 14 Tage nach Rückkehr über SAP Concur eingereicht werden..." |
+| 2g. Indications of possible tax implications of Travel & Entertainment expenses and reimbursements. | Erfüllt | Es wird erwähnt, dass nicht erstattungsfähige Kosten als geldwerter Vorteil versteuert werden und Entertainment- und Geschenkbelege an die Steuerabteilung weitergeleitet werden. | "Nicht erstattungsfähige Kosten (z. B. private Anteile, nicht belegte Bewirtungen) werden als geldwerter Vorteil versteuert..." |
+| 2h. Clear definition of scope of entertainment, gifts and business meals that are allowed and may be reimbursed. | Teilweise | Es wird definiert, was unter Entertainment-Ausgaben fällt, aber es fehlen Details zu Geschäftlichen Abendessen und Kunden-Events. | "Entertainment: Geschäftliches Abendessen, Kunden-Events; Geschenke bis 35 €" |
+| 2i. Definition of supporting documents needed for reimbursement of entertainment, gifts and business meals (e.g. participants, business reason). | Teilweise | Es wird empfohlen, Teilnehmendenlisten und Anlass anzugeben für Entertainment- und Geschenkbelege. | "Für EntertainmentlGifts ist immer eine Teilnehmendenliste; Anlass und Geschäftsanlass anzugeben" |
+| 2j. Roles and responsibilities and proper 4-eyes principle are clearly articulated for each critical part (named under f, h, i). | Erfüllt | Es wird definiert, wer für welche Aufgaben verantwortlich ist und es gibt eine 4-Augen-Prinzip für kritische Teile. | "Responsibilities: Rolle; Aufgabe..." |
+| 2k. Approval requirements including pre-approval process and approvers and exceptions if any are clearly defined. | Teilweise | Es wird empfohlen, Vorab-Genehmigung durch Line Manager oder VP einzuholen, aber es fehlen Details zu Ausnahmefällen. | "Reiseantrag einreichen: Über SAP Concur oder Travel Agency; alle relevanten Informationen angeben..." |
+| 3. Guideline is in line with the BG rules, if any apply. | Erfüllt | Es wird erwähnt, dass BG-spezifische Vorgaben berücksichtigt werden. | "BG-spezifische Vorgaben werden berücksichtigt" |
+| 4. Guideline / written procedure has been reviewed regularly (at least once a year) and document changes along with update dates are tracked with a version control. | Teilweise | Es wird erwähnt, dass die Policy jährlich überprüft und Änderungen dokumentiert werden, aber es fehlen Details zu Version Control. | "Policy wird jährlich überprüft; Änderungen dokumentiert (siehe Version Control)" |
+| 5. The updated guideline / written procedure was signed-off by appropriate personnel. | Erfüllt | Es wurde unterzeichnet und die Policy ist gültig. | "Genehmigt von: S_. 1.0; Datum: 01.07.2024" |
+| 6. After sign-off, guideline / written procedure was provided to relevant employees in a timely manner along with effective date of the change. | Teilweise | Es wird erwähnt, dass die Policy per E-Mail und Intranet informiert wurde, aber es fehlen Details zum Zeitpunkt der Informierung. | "Nach Freigabe werden alle Mitarbeitenden per E-Mail und Intranet informiert; Inkrafttreten ab Unterzeichnung" |
+
+**Ergebnisse**
+
+Die Prozessbeschreibung erfüllt einige Anforderungen des Prüfschemas, aber es fehlen Details zu anderen Aspekten. Es ist zu empfehlen, die Policy anhand der Ergebnisse zu überprüfen und entsprechende Änderungen vorzunehmen.

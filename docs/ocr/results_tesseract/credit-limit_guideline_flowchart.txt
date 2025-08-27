@@ -1,0 +1,131 @@
+
+
+--- Seite 1 ---
+
+Order to Cash - Credit Limit Guideline
+(Flowchart)
+
+Purpose
+
+Festlegung globaler und einheitlicher Richtlinien zur Vergabe, Überwachung, Anpassung und
+periodischen Überprüfung von Kundenkreditlimits.
+
+Scope
+
+Gilt für alle Geschäftseinheiten, Vertriebsorganisationen und Business Groups (BGs).
+
+Definitions
+
++ Credit Limit (CL): Höchstbetrag offener Forderungen je Kunde.
+
+« Blocked Order: Auftrag, dessen Wert das eingeräumte CL überschreitet, wird automatisch
+gesperrt.
+
+« Credit Committee: Gremium, das Kreditlimitanträge > 1 Mio € prüft und genehmigt.
+
++ 4-Augen-Prinzip: Kritische Entscheidungen, insbesondere Genehmigungen und Änderungen von
+Kreditlimits, müssen von mindestens zwei unterschiedlichen autorisierten Personen geprüft und
+bestätigt werden.
+
+Version Control
+
+Version Datum Änderungen Autor Genehmigt von
+1.0 01.07.2024 Erstversion S. Mustermann A. Beispiel
+
+1.1 28.07.2025 Klarstellung Prüfkriterien S. Mustermann B. Prüfer
+
+
+--- Seite 2 ---
+
+Responsibilities
+
+Rolle Aufgabe
+
+. Berechnet, prüft und genehmigt Kreditlimits, führt Monitoring durch, sorgt für
+Credit Mgmt a . ..
+
+jährliche Überprüfung.
+Sales Stellt Forecast-Daten bereit, initiiert CL-Anträge.
+Controlling Überwacht DSO-KPI, prüft Einhaltung der Richtlinie.
+Credit \ .
+. Prüft und genehmigt Anträge > 1 Mio €.
+Committee
+Procedure
+
+Die folgende Grafik beschreibt den vollständigen Prozess von Antragstellung, Genehmigung,
+Absicherung, Änderung und regelmäßiger Überprüfung des Kreditlimits:
+
+
+--- Seite 3 ---
+
+Scoring und Prüfung durch
+Credit Management; Dun &
+Bradstreet Rating und
+interne Kriterien
+
+Beantragter Betrag über 1
+Mio€?
+
+Nein Ja
+Genehmigung durch Credit Genehmigung durch Credit
+Management; 4-Augen- Committee; mind. 2
+Prinzip Mitglieder; 4-Augen-Prinzip
+
+Kritikalität und
+Sicherheiten prüfen
+
+
+
+--- Seite 4 ---
+
+|
+Kreditsicherheit einholen: |
+Y
+
+z.B. Kreditversicherung,
+Bankgarantie, Standby Keine Kreditsicherheit
+Letter of Credit, notwendig
+
+Corporate/Personal
+
+Guarantee, Deposit
+
+Mitteilung an .
+. . Dokumentation und u ,
+Mitarbeitende per E- nr CL überschritten?
+Mail/Intranet 5
+
+Ja Nein
+|
+rn Auftı it tisch
+Regelmäßige Überprüfung en se |
+jährlich durch Credit \ .
+Prüfung/Anpassung, Normaler Ablauf
+
+Management; 4-Augen- .
+z . E Änderung nach gleichem
+Prinzip Prozess
+
+Kreditsicherheiten (Credit Securities)
+
+« Eine Kreditabsicherung ist einzuholen, wenn das interne Scoring als kritisch eingestuft wird oder
+
+der beantragte Betrag > 1 Mio € beträgt.
+« Zulässige Sicherheiten: Kreditversicherung, Bankgarantie, Standby Letter of Credit, Corporate
+
+Guarantee, Personal Guarantee, Deposit.
+« Entscheidung erfolgt durch das Credit Management in Abstimmung mit dem Controlling.
+
+Compliance mit BG-Regeln
+
+« Diese Guideline ist mit bestehenden BG-spezifischen Regelwerken abgestimmt.
+
+Review & Sign-off
+
+« Diese Richtlinie wird mindestens einmal jährlich überprüft und aktualisiert.
+
+
+--- Seite 5 ---
+
+« Alle Änderungen werden dokumentiert und von autorisierten Personen freigegeben (siehe Version
+Control).

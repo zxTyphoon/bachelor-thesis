@@ -1,0 +1,233 @@
+\chapter{Durchführung und Ergebnisse}
+\label{sec:durchfuehrung}
+
+\section{Durchführung des Experiments}
+\label{sec:durchfuehrung-experiment}
+
+Die Durchführung der Evaluation orientierte sich strikt an dem in Kapitel~\ref{sec:testumgebung-und-workflow} beschriebenen Workflow. Jeder Datensatz wurde über alle Kombinationen aus \ac{OCR}-Tool und \ac{LLM} bearbeitet, um eine direkte Vergleichbarkeit herzustellen. Die Versuchsserie wurde vollständig automatisiert: Python-Skripte führten die Extraktion, Promptgenerierung und Ergebnisaufzeichnung aus, speicherten die Resultate als Markdown und überführten sie in ein standardisiertes Excel-Format. Die Enterprise-Lösungen wurden über ihre Weboberflächen getestet und die Ausgaben manuell in dieselben Tabellen übertragen, um Unterschiede im Workflow zwischen den Werkzeugen zu vermeiden.
+
+Für die \ac{LLM}-basierten Analysen wurde jeder Prompt pro Modell und Dokument nur einmal abgesetzt. Dieses Vorgehen verringert mögliche Schwankungen im Modellverhalten sowie den Einfluss von Zufälligkeiten und ermöglicht so einen fairen Vergleich der Ergebnisse. Bei den self-hosted Modellen traten vereinzelt unvollständige Antworten auf, beispielsweise fehlten in fünf Fällen Prozesszusammenfassungen (einmal bei \emph{Llama3.1}, viermal bei \emph{Qwen3}). In anderen Fällen wurden Anforderungen in der Bewertungstabelle als erfüllt markiert, während die zugehörigen Kommentare einen Mangel beschrieben. Diese Inkonsistenzen wurden protokolliert und flossen unverändert in die Analyse ein, um die Objektivität des Vergleichs zu wahren.
+
+Auch die Lösung \emph{Wingman} zeigte systematische Fehler: In vier Ausgaben war das Feld \enquote{Textzitat/Nachweis} abgeschnitten und enthielt nur den ersten Begriff oder ein unvollständiges Zitat. Den Entwicklern zufolge ist dies ein bekanntes Problem des zugrunde liegenden Modells Gemini 2.5 Flash. Zur Behebung wird der Einsatz einer agentenbasierten Promptverkettung empfohlen. Um die Vergleichbarkeit zu sichern, wurde diese Funktionalität in der vorliegenden Evaluation nicht genutzt. Nach jedem Prompt wurde zudem der Kontext des jeweiligen Modells zurückgesetzt, sodass nur das aktuell zu analysierende Dokument als Wissensgrundlage diente.
+
+\section{Auswertung der OCR-Tools}
+
+Die Qualität der eingesetzten \ac{OCR}-Systeme wurde anhand der Character Error Rate (\ac{CER}), der Levenshtein-Distanz und der prozentualen Texterkennungsrate evaluiert. Tabelle~\ref{tab:ocr_results_summary} fasst die aggregierten Kennzahlen zusammen. EasyOCR erreicht im Mittel eine \ac{CER} von 13{,}09~\%, während Tesseract 17{,}09~\% erzielt. Die Levenshtein-Distanz weist einen ähnlichen Vorteil für EasyOCR auf. Die geringeren Maximalwerte von EasyOCR sprechen für eine höhere Konsistenz bei der Texterkennung, weshalb dessen Ergebnisse als Grundlage für die \ac{LLM}-Analyse genutzt wurden.
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{l r r r r r r}
+		\hline
+		\textbf{Tool} & \textbf{Ø Levenshtein} & \textbf{Median} & \textbf{Min} & \textbf{Max} & \textbf{Ø \ac{CER}} & \textbf{Median \ac{CER}} \\
+		\hline
+		EasyOCR       & 437{,}31               & 414{,}50        & 327          & 683          & 0{,}1309            & 0{,}1149                 \\
+		Tesseract     & 558{,}00               & 489{,}50        & 326          & 1227         & 0{,}1709            & 0{,}1346                 \\
+		\hline
+	\end{tabular}
+	\caption{Aggregierte OCR-Ergebnisse für EasyOCR und Tesseract}
+	\label{tab:ocr_results_summary}
+\end{table}
+
+Wichtig ist, dass sich die \ac{OCR}-Technologie rasant weiterentwickelt. Aktuelle Entwicklungen wie \emph{Mistral OCR}, eine im März 2025 vorgestellte API, versprechen eine besonders hohe Genauigkeit und die Fähigkeit, komplexe Dokumentelemente wie Tabellen, Gleichungen und mehrsprachige Inhalte in strukturierte Ausgaben zu überführen. Der Fokus dieser Arbeit lag jedoch auf den Open-Source-Werkzeugen EasyOCR und Tesseract. Die Einführung neuer Modelle wird in Kapitel~\ref{sec:fazit_ausblick} als Perspektive diskutiert.
+
+Tabelle~\ref{anhang:tab:ocr_results} zeigt die detaillierten \ac{OCR}-Ergebnisse für alle untersuchten Dokumente. EasyOCR liefert in den meisten Fällen bessere Werte als Tesseract. Auffällig sind besonders hohe Levenshtein-Distanzen und \ac{CER}-Werte bei Dokumenten mit Flowcharts, hier erschwert die visuelle Komplexität die Erkennung von Textblöcken und führt zu Fehlern, die sich in der nachgelagerten \ac{LLM}-Analyse bemerkbar machen.
+
+\section{Auswertung der LLM-Ergebnisse}
+\label{sec:llm-analyse}
+
+Die Ergebnisse der \ac{LLM}-basierten Analysen wurden sowohl qualitativ als auch quantitativ ausgewertet. Für jedes Dokumentenpaar wurden die Prozesszusammenfassung, die Bewertung sämtlicher Prüfschema-Anforderungen sowie die zugrunde liegenden Begründungen und Nachweise in einer strukturierten Tabelle dokumentiert. Diese Aufbereitung ermöglicht einerseits eine direkte Gegenüberstellung der Modelle, andererseits auch eine numerische Auswertung der Performanz anhand der implementierten Fehlerszenarien.
+
+\subsection{Prompt-Verarbeitungszeiten}
+
+Neben der inhaltlichen Bewertung wurde für die Open-Source-Modelle auch die Ausführungsdauer jedes Prompt-Durchlaufs systematisch erfasst. Die Verarbeitungszeit stellt einen wesentlichen Faktor für die Praxistauglichkeit und Skalierbarkeit selbst gehosteter \ac{LLM}-Lösungen dar. Tabelle~\ref{tab:prompt_zeiten_summary} fasst die aggregierten Kennzahlen zusammen und verdeutlicht, dass Llama3.1 in allen Fällen schneller arbeitet als Qwen3.
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{l r r r r}
+		\hline
+		\textbf{Modell} & \textbf{Ø Zeit (s)} & \textbf{Median (s)} & \textbf{Min (s)} & \textbf{Max (s)} \\
+		\hline
+		Llama3.1     & 233{,}74            & 234{,}88            & 171{,}60         & 303{,}48         \\
+		Qwen3       & 321{,}55            & 309{,}96            & 255{,}34         & 414{,}62         \\
+		\hline
+	\end{tabular}
+	\caption{Aggregierte Prompt-Verarbeitungszeiten der Open-Source-Modelle}
+	\label{tab:prompt_zeiten_summary}
+\end{table}
+
+Zur anschaulichen Darstellung der Zeitverteilung wurden zusätzlich die Verarbeitungszeiten mittels Boxplot (Abbildung~\ref{fig:prompt_times_boxplot}) und Liniendiagramm (Abbildung~\ref{fig:prompt_times_linechart}) visualisiert. Der Boxplot macht die Unterschiede in Median, Quartilen und Ausreißern zwischen den Modellen unmittelbar sichtbar, während das Liniendiagramm die individuelle Laufzeit für jedes getestete Dokument abbildet.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{img/boxplot.png}
+	\caption{Prompt-Verarbeitungszeiten der Open-Source-Modelle (Boxplot)}
+	\label{fig:prompt_times_boxplot}
+\end{figure}
+
+Abbildung~\ref{fig:prompt_times_boxplot} verdeutlicht, dass Qwen3 eine deutlich größere Varianz sowie ausgeprägte Ausreißer aufweist, was auf eine insgesamt ungleichmäßigere Verteilung der Verarbeitungszeiten hindeutet. Das Liniendiagramm in Abbildung~\ref{fig:prompt_times_linechart} zeigt die Entwicklung der Verarbeitungszeiten über alle untersuchten Dokumente hinweg. Hier wird nochmals deutlich, dass Llama3.1 bei jedem Testdokument eine niedrigere Laufzeit als Qwen3 aufweist.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.95\textwidth]{img/liniendiagramm.png}
+	\caption{Prompt-Verarbeitungszeiten der Open-Source-Modelle je Dokument}
+	\label{fig:prompt_times_linechart}
+\end{figure}
+
+Die Messungen zeigen, dass die Ausführungszeiten pro Prompt bei Llama3.1 zwischen 171{,}6 und 303{,}5 Sekunden und bei Qwen3 zwischen 255{,}3 und 414{,}6 Sekunden lagen. Qwen3 benötigt im Mittel rund 88 Sekunden länger pro Prompt als Llama3.1. Besonders bei komplexeren oder längeren Dokumenten steigen die Laufzeiten deutlich an. Die Ergebnisse verdeutlichen die praktischen Grenzen des Self-Hostings großer Modelle auf Consumer-Hardware und unterstreichen die Notwendigkeit einer dedizierten \ac{GPU}-Infrastruktur für einen effizienten Produktivbetrieb. Mit dem im Unternehmen verfügbaren NVIDIA~A100-Cluster könnten diese Zeiten jedoch signifikant verkürzt und somit die Skalierbarkeit und Reaktionsgeschwindigkeit entsprechender Lösungen gewährleistet werden.
+
+Die vollständigen Einzelmessungen sind im Anhang (Tabelle~\ref{anhang:tab:prompt_zeiten}) dokumentiert.
+
+\subsection{Qualitätsanalyse nach Dokumenten und Fehlerszenarien}
+
+Die Qualitätsanalyse der Tools vergleicht die Modellbewertungen mit einer Musterlösung, welche die absichtlich in die Testdokumente eingebauten Fehler abbildet. Die Bewertungslogik ist konservativ: Wird ein Fehler in der Musterlösung als \enquote{nicht erfüllt} gekennzeichnet und vom Modell als \enquote{teilweise erfüllt} bewertet, so gilt dies als korrekte Erkennung, da der Hinweis auf einen potenziellen Mangel dem Audit-Kontext entspricht. Umgekehrt wird eine Modellbewertung \enquote{nicht erfüllt} als richtig gewertet, wenn die Musterlösung \enquote{teilweise} lautet. Tabelle~\ref{tab:llm_performance_summary} zeigt die aggregierten Treffer- und Fehlerzahlen sowie die resultierende Genauigkeit der Modelle.
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{l r r r r}
+		\hline
+		\textbf{Modell} & \textbf{Richtige Treffer} & \textbf{Fehler} & \textbf{Max. Fehler/Tabelle} & \textbf{Genauigkeit (\%)} \\
+		\hline
+		Wingman         & 174                       & 18              & 3                            & 90{,}6                    \\
+		Qwen3           & 174                       & 18              & 2                            & 90{,}6                    \\
+		Mistral         & 172                       & 20              & 3                            & 89{,}6                    \\
+		Llama3.1        & 119                       & 73              & 11                           & 62{,}0                    \\
+		\hline
+	\end{tabular}
+	\caption{Quantitative Performance-Analyse der \ac{LLM}}
+	\label{tab:llm_performance_summary}
+\end{table}
+
+Die Rangfolge ist eindeutig: Die Enterprise-Lösung Wingman und das Open-Source-Modell Qwen3 erreichen mit jeweils 90{,}6~\% Genauigkeit die besten Werte, dicht gefolgt von Mistral. Llama3.1 schneidet jedoch deutlich schlechter ab als die anderen Open-Source-Modelle.
+
+Rund die Hälfte der Fehler sind False Positives, also Anforderungen, die in der Musterlösung als \textit{erfüllt} markiert sind, aber von einem Modell als \textit{teilweise} oder \textit{nicht erfüllt} bewertet werden. In Abbildung~\ref{fig:false_positives} zeigt sich ein ähnliches Muster wie in Tabelle~\ref{tab:llm_performance_summary}: Llama3.1 weist mit 61 False Positives den höchsten Wert auf, während Qwen3 und Mistral mit jeweils 7 am besten abschneiden. Auffällig ist, dass es nur zweimal vorkam, dass sich drei Modelle auf ein False Positive geeinigt haben. In diesen Fällen handelte es sich um die Anforderung 4 der \textit{Credit-limit Guideline faulty} (vgl. Abbildung~\ref{anhang:fig:credit_limit_guideline_f_heatmap}) und um 2d der \textit{Purchasing Guideline (flowchart)} (vgl. Abbildung~\ref{anhang:fig:purchasing_guideline_flowchart_heatmap}). Dies unterstreicht, dass die Testdatenbasis konsistent und frei von offensichtlichen, unbeabsichtigten Fehlern ist. Es kam kein einziges Mal vor, dass alle vier Modelle bei einem False Positive übereinstimmten.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.95\textwidth]{img/false_positives.png}
+	\caption{False Positives der Open-Source-Modelle}
+	\label{fig:false_positives}
+\end{figure}
+
+Relevant ist auch, wie viele der 16 (je zwei pro der acht \enquote{faulty}-Dokumente) absichtlich eingebauten Fehler erkannt wurden. Tabelle~\ref{tab:fehler_erkennung} zeigt die Anzahl der erkannten Fehler und die Genauigkeit jedes Modells. Wingman identifiziert mit 8 von 16 Fehlern die meisten, gefolgt von Llama3.1 mit 6 und Qwen3 mit 5. Mistral erkennt nur 3 der eingebauten Fehler. Es gab vier \textit{faults}, die von mindestens drei Modellen erkannt wurden, einer davon wurde von allen vier Modellen erkannt (Anforderung 2g der \textit{Purchasing Guideline faulty}, vgl. Abbildung~\ref{anhang:fig:purchasing_guideline_f_heatmap}).
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{lrrr}
+		\toprule
+		\textbf{Modell}  & \textbf{Gefundene Fehler} & \textbf{Genauigkeit (\%)} \\
+		\midrule
+		Wingman & 8                & 50.0               \\
+		Llama3.1  & 6                & 37.5               \\
+		Qwen3   & 5                & 31.2               \\
+		Mistral & 3                & 18.8               \\
+		\bottomrule
+	\end{tabular}
+    \caption{Eingebaute Fehler-Erkennung}
+    \label{tab:fehler_erkennung}
+\end{table}
+
+Die detaillierte Analyse zeigt, dass die Leistungsfähigkeit der Modelle stark vom Dokumenttyp und den enthaltenen Fehlerszenarien abhängt. Abbildungen~\ref{fig:credit_limit_f_heatmap} und~\ref{fig:credit_limit_flowchart_f_heatmap} zeigen exemplarisch die Fehlererkennung in der Credit-Limit-Guideline. Ohne Flowchart identifizierten alle Modelle - mit Ausnahme von Mistral - die beiden eingebauten Fehler. In der Variante mit Flowchart erkannte hingegen nur Wingman beide Fehler vollständig, die anderen Modelle übersahen mindestens einen der Mängel. Bei diesen Dokumenten kam es vor, dass Llama3.1 Anforderungen als \enquote{teilweise erfüllt} klassifizierte, obwohl sowohl die Musterlösung als auch die anderen Modelle \enquote{erfüllt} vermerkten. Dies deutet auf eine systematische Überschätzung von Unsicherheiten hin.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\textwidth]{docs/excel/png/faulty/credit-limit_guideline_f.png}
+	\caption{Performance-Matrix für die Credit-Limit-Guideline mit Fehlern}
+	\label{fig:credit_limit_f_heatmap}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\textwidth]{docs/excel/png/faulty/credit-limit_guideline_flowchart_f.png}
+	\caption{Performance-Matrix für die Credit-Limit-Guideline (Flowchart) mit Fehlern}
+	\label{fig:credit_limit_flowchart_f_heatmap}
+\end{figure}
+
+Im Gegensatz dazu erwies sich die Travel Policy als besonders anspruchsvoll für die automatisierte Fehlererkennung. Wie Abbildungen~\ref{fig:travel_policy_f_heatmap} und~\ref{fig:travel_policy_flowchart_f_heatmap} zeigen, identifizierte keines der Modelle alle eingebauten Mängel, Llama3.1 wies sogar elf von sechzehn Anforderungen fälschlicherweise als \enquote{teilweise erfüllt} aus. Nur Qwen3 erkannte in der Flowchart-Variante einen der implementierten Fehler. Diese Beobachtung bestätigt die erhöhte Komplexität von Richtlinien mit zahlreichen organisatorischen und prozessualen Anforderungen.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\textwidth]{docs/excel/png/faulty/travel_policy_f.png}
+	\caption{Performance-Matrix für die Travel Policy mit Fehlern}
+	\label{fig:travel_policy_f_heatmap}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\textwidth]{docs/excel/png/faulty/travel_policy_flowchart_f.png}
+	\caption{Performance-Matrix für die Travel Policy (Flowchart) mit Fehlern}
+	\label{fig:travel_policy_flowchart_f_heatmap}
+\end{figure}
+
+Die Analyse der Fehlerverteilung offenbart Unterschiede zwischen formalen und inhaltlichen Anforderungen. Formale Kriterien wie das Vorliegen einer Richtlinie oder die Existenz von Versionskontrollen werden von allen Modellen nahezu durchgängig erkannt. Inhaltliche Anforderungen dagegen sind anspruchsvoller (vgl.~\ref{anhang:performance_matrizen}).
+
+\subsection{Einfluss von Flowchart-Integration}
+
+Die Integration visueller Flowcharts wirkt sich zweischneidig auf die \ac{LLM}-Performance aus. Einerseits bleibt die semantische Ähnlichkeit der Prozesszusammenfassungen zwischen Text- und Flowchart-Varianten hoch. Andererseits verschlechtert sich die Genauigkeit der Anforderungsbewertung um durchschnittlich 1{,}3 Prozentpunkte (Tabelle \ref{tab:llm_flow_vs_nonflow}). Dieser Effekt dürfte auf die zusätzliche visuelle Komplexität zurückzuführen sein, die bei der \ac{OCR}-Erkennung zu Fehlern führt und die nachgelagerte Analyse beeinflusst.
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{lcccccccc}
+		\toprule
+		\textbf{Modell}                                  &
+		\multicolumn{4}{c}{\textbf{Rein Text-Dokumente}} &
+		\multicolumn{4}{c}{\textbf{Flowchart-Dokumente}}                                                                        \\
+		\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+		                                                 & Treffer & Fehler &
+		\parbox[c]{12mm}{\centering Max                                                                                         \\F/T} &
+		\parbox[c]{12mm}{\centering Genau.                                                                                      \\ (\%)} &
+		Treffer                                          & Fehler  &
+		\parbox[c]{12mm}{\centering Max                                                                                         \\F/T} &
+		\parbox[c]{12mm}{\centering Genau.                                                                                      \\ (\%)} \\
+		\midrule
+		Wingman                                          & 89      & 7      & 3     & 92{,}7 & 85     & 11     & 3     & 88{,}5 \\
+		Qwen3                                            & 85      & 11     & 2     & 88{,}5 & 89     & 7      & 2     & 92{,}7 \\
+		Mistral                                          & 89      & 7      & 2     & 92{,}7 & 83     & 13     & 3     & 86{,}5 \\
+		Llama3.1                                           & 59      & 37     & 11    & 61{,}5 & 60     & 36     & 7     & 62{,}5 \\
+		\midrule
+		Durchschnitt                                     & 80{,}5  & 15{,}5 & 4{,}5 & 83{,}9 & 79{,}3 & 16{,}8 & 3{,}8 & 82{,}6 \\
+		Median                                           & 87      & 9      & 2{,}5 & 90{,}6 & 84     & 12     & 3     & 87{,}5 \\
+		\bottomrule
+	\end{tabular}
+	\textsuperscript{F/T = Fehler pro Tabelle (Maximalwert innerhalb der jeweiligen Teilmenge).}
+	\caption{Leistungskennzahlen der getesteten LLMs nach Dokumenttyp}
+	\label{tab:llm_flow_vs_nonflow}
+\end{table}
+
+
+\section{Analyse der Prozesszusammenfassungen}
+
+Eine differenzierte Betrachtung der generierten Prozesszusammenfassungen nach Dokumenttyp zeigt, dass alle Modelle grundsätzlich in der Lage sind, textbasierte Prozessbeschreibungen inhaltlich zu analysieren und zu verstehen. Über sämtliche Dokumentarten hinweg erzielte \emph{Wingman} die höchsten und zugleich konstantesten Werte im Semantik-Vergleich der generierten Prozesszusammenfassungen (durchgehend Score 9). Auch \emph{Qwen3} und \emph{Mistral} erreichten meist hohe Scores (8-9), wobei Mistral bei einzelnen komplexeren Dokumenten geringfügig schwächer abschnitt (z. B. Score 6 bei \texttt{purchasing\_guideline}). \emph{Llama3.1} zeigte insgesamt die geringste Robustheit: Während bei einfacheren, rein textbasierten Dokumenten noch akzeptable Ergebnisse erzielt wurden, fiel die Modellleistung insbesondere bei komplexeren oder fehlerbehafteten Richtlinien deutlich ab (z. B. Score 4 bei \texttt{travel\_policy}). [\ref{tab:similarity_scores}]
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{l l l l l}
+		\hline
+		\textbf{Dokumentenpaar}     & \textbf{Wingman} & \textbf{Mistral} & \textbf{Qwen3}        & \textbf{Llama3.1}    \\
+		\hline
+		Credit-limit\_guideline     & 9                & 8                & 8                     & 8                    \\
+		Credit-limit\_guideline\_f  & 9                & 8                & 9                     & 6                    \\
+		payment-terms\_guideline    & 9                & 9                & 9                     & 7                    \\
+		payment-terms\_guideline\_f & 9                & 9                & 8                     & 6                    \\
+		travel\_policy              & 9                & 9                & 9\textsuperscript{*}  & 4                    \\
+		travel\_policy\_f           & 9                & 9                & 8\textsuperscript{**} & 6                    \\
+		purchasing\_guideline       & 9                & 6                & 8\textsuperscript{*}  & 6\textsuperscript{*} \\
+		purchasing\_guideline\_f    & 9                & 7                & 9                     & 7                    \\
+		\hline
+		\multicolumn{5}{l}{\footnotesize\textsuperscript{*} Zusammenfassung beim zweiten Durchlauf, \textsuperscript{**} beim dritten Durchlauf}
+	\end{tabular}
+	\caption{Semantische Ähnlichkeit der Prozesszusammenfassungen (Score 1-10)}
+	\label{tab:similarity_scores}
+\end{table}
+
+Auffällig ist, dass insbesondere bei Qwen3 und Llama3.1 vereinzelt mehrere Durchläufe notwendig waren, um eine Prozesszusammenfassung zu erhalten. Diese Fälle sind in Tabelle~\ref{tab:similarity_scores} entsprechend gekennzeichnet und betreffen insbesondere komplexere oder durch Fehler beeinflusste Dokumentvarianten.
+
+Wie in Abschnitt~\ref{sec:durchfuehrung-experiment} beschrieben, wurde zur Sicherstellung einer objektiven und reproduzierbaren Evaluation grundsätzlich pro Modell und Dokument nur ein einziger Prompt abgeschickt. Die jeweilige Antwort diente als alleinige Grundlage für die weitere Auswertung. Eine Ausnahme wurde ausschließlich bei der Generierung der Prozesszusammenfassungen gemacht: Falls ein Modell im ersten Durchlauf keine Zusammenfassung mitlieferte, wurden zusätzliche Durchläufe durchgeführt, bis eine Zusammenfassung erzeugt werden konnte. Diese mehrfach generierten Antworten wurden jedoch ausschließlich für den semantischen Vergleich der Zusammenfassungsqualität herangezogen, um ein möglichst aussagekräftiges Bild der Modellfähigkeiten in diesem Teilaspekt zu erhalten. Für alle übrigen Bewertungskriterien wurden ausschließlich die initialen Modellantworten berücksichtigt und etwaige Wiederholungen nicht in die Gesamtbewertung einbezogen.
+
+
+\section{Diskussion und Interpretation}
+
+Die Ergebnisse zeigen, dass Enterprise-Lösungen im praktischen Einsatz weiterhin leichte Vorteile hinsichtlich Konsistenz, Vollständigkeit und Fehlerrobustheit bieten. Gleichzeitig verdeutlichen die Resultate die erhebliche Reife der Open-Source-Modelle: Qwen3 erreicht unter den gegebenen Rahmenbedingungen eine Genauigkeit auf Augenhöhe mit der proprietären Lösung und übertrifft Mistral und Llama3.1 deutlich.
+
+Dennoch bleiben Grenzen sichtbar: Selbst die besten Modelle tun sich schwer mit komplexen, abstrakten Anforderungen wie dem Vier-Augen-Prinzip oder mehrstufigen Genehmigungsprozessen. Die Integration visueller Flowcharts vermindert teils die Genauigkeit der Anforderungsbewertung, sodass Fortschritte bei multimodalen \ac{OCR}-Systemen künftig notwendig sind. Perspektivisch ist zu erwarten, dass \ac{LLM}-basierte Dokumentanalyse stärker in ganzheitliche Audit-Workflows eingebettet wird.
+
+Besonders hervorzuheben ist das Abschneiden von Qwen3: Trotz lokaler Ausführung auf Standardhardware erzielt das Modell eine ähnlich hohe semantische Übereinstimmung wie die Enterprise-Lösung Wingman. Dies deutet darauf hin, dass eine Bereitstellung auf leistungsfähigen \ac{GPU}-Clustern das Potenzial weiter steigern könnte. Die Veröffentlichung großer Modelle unter offenen Lizenzen schafft zudem Raum für Anpassungen und Feintuning - Open-Source-Modelle wie Qwen3 stellen damit eine zunehmend attraktive Alternative zu proprietären Lösungen dar.

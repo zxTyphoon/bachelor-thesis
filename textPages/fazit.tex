@@ -1,0 +1,38 @@
+\chapter{Fazit und Ausblick}
+\label{sec:fazit_ausblick}
+
+\section{Zusammenfassung zentraler Erkenntnisse}
+
+Die durchgeführte Evaluation hat eindrücklich gezeigt, dass \ac{LLM}-basierte \ac{OCR}- und Doku-mentanalyse-Tools im Audit-Umfeld bereits heute einen messbaren Mehrwert bieten können. Insbesondere die automatisierte Prüfung von Prozessdokumentationen gegen Prüfschemata unterstützt Auditoren dabei, relevante Schwachstellen frühzeitig zu identifizieren und sich gezielt auf kritische Aspekte zu fokussieren. Die besten Modelle erreichen eine Genauigkeit von über 90\,\% bei der Erkennung von Anforderungen - ein Wert, der bislang manuellen Analysen vorbehalten war.
+
+Die Auswertung zeigt jedoch auch signifikante Unterschiede zwischen den untersuchten Lösungen. Das Open-Source-Modell Qwen3 überzeugte trotz der Beschränkung auf Consumer-Hardware durch eine erstaunlich hohe Ergebnisqualität. Die wichtigsten Einschränkungen betrafen hier vor allem die Verarbeitungsdauer und die gelegentlich fehlende Prozesszusammenfassung, Probleme, die auf hochperformanter \ac{GPU}-Infrastruktur weitgehend entfallen dürften. Die kommerzielle Lösung Wingman erwies sich als insgesamt zuverlässiger und konsistenter, insbesondere mit Blick auf die robuste Bearbeitung verschiedener Dokumenttypen und die Option, agentenbasierte Workflows zur weiteren Optimierung einzubinden.
+
+Auffällig ist zudem, dass der klassische \ac{OCR}+\ac{LLM}-Ansatz (EasyOCR + Qwen3) bei der Auswertung von Flowchart-Dokumenten mit einer Genauigkeit von 92{,}7\,\% sogar das multimodale Modell Gemini~2.5 Flash (Wingman) mit 88{,}5\,\% übertreffen konnte. Dies verdeutlicht, dass Open-Source-Lösungen selbst bei komplexen Layouts bereits konkurrenzfähig sind, wenngleich zu erwarten ist, dass multimodale Modelle in naher Zukunft weitere Fortschritte machen werden.
+
+\section{Beantwortung der Forschungsfragen}
+
+Die Ergebnisse der Evaluation erlauben eine differenzierte Beantwortung der Forschungsfragen:
+
+\begin{itemize}
+    \item \textbf{Helfen \acp{LLM} und Chatbot-basierte Ansätze im Audit-Prozess?} \\
+    Ja, die getesteten Systeme liefern einen spürbaren Mehrwert, indem sie Auditoren durch automatisierte Zusammenfassungen und systematische Prüfschemenbewertungen entlasten. Besonders die Fähigkeit, potenzielle Schwachstellen frühzeitig zu markieren, trägt zu einer qualitativen Verbesserung und Effizienzsteigerung des Audit-Prozesses bei. Die hohe Genauigkeit legt nahe, dass diese Ansätze im produktiven Audit-Umfeld sinnvoll einsetzbar sind.
+
+    \item \textbf{Welche Tools liefern die besten Ergebnisse?} \\
+    Unter den getesteten Lösungen schnitt Wingman insgesamt am zuverlässigsten ab und zeigte die konsistenteste Leistung in allen Bewertungskategorien. Die Agenten-Funktionalität eröffnet weiteres Optimierungspotenzial. Sollte der \ac{PoC} in der Praxis überzeugen und die wirtschaftlichen Rahmenbedingungen stimmen, ist Wingman die naheliegende Wahl für die Audit-Abteilung. Sollte die Integration einer Enterprise-Lösung jedoch aus Kosten- oder Flexibilitätsgründen nicht möglich sein, stellt Qwen3 eine leistungsfähige Open-Source-Alternative dar, die lokal bei Freudenberg auf dem A100 \ac{GPU}-Cluster ausgeführt werden kann.
+\end{itemize}
+
+\section{Limitationen der Arbeit}
+
+Die Ergebnisse dieser Arbeit sind vor dem Hintergrund einiger Limitationen zu interpretieren. Die Evaluation der Open-Source-Modelle erfolgte ausschließlich auf Consumer-Hardware mit 8B-Modellen, wodurch die tatsächliche Leistungsfähigkeit auf dedizierten \ac{GPU}-Clustern unterschätzt sein dürfte. Zudem wurde die Datenbasis so gestaltet, dass für jedes Prozessdokument sowohl eine „fehlerfreie“ als auch eine fehlerhafte Version existiert. Trotz sorgfältiger Konstruktion war es nicht immer eindeutig zu bestimmen, ob die „fehlerfreien“ Dokumente tatsächlich keine Mängel enthielten, da einzelne Modelle auch hier gelegentlich auf vermeintliche Lücken hinwiesen. Die Fehlerdokumentation zeigt aber, dass konsistente, von mehreren Modellen bestätigte False Positives selten waren, was auf eine insgesamt robuste Datenbasis schließen lässt.
+
+Ein weiteres methodisches Limit liegt in der Auswahl und Gestaltung der Fehler: Manche Faults waren möglicherweise zu schwer zu erkennen, was die niedrigen Trefferquoten teilweise erklärt. Eine Ausweitung auf weitere Dokumenttypen, eine größere Datenbasis und die Durchführung einer Userstudie (etwa mit Auditoren im Praxistest) könnten die Aussagekraft künftiger Studien weiter erhöhen.
+
+Darüber hinaus wurden in dieser Arbeit keine wirtschaftlichen Faktoren, insbesondere die Lizenz- und Betriebskosten der einzelnen Lösungen, in die Bewertung einbezogen. Abhängig von der Kostenstruktur und der Bedeutung ökonomischer Aspekte im praktischen Einsatz könnte diese Auslassung die Bestimmung des insgesamt „besten“ Modells beeinflusst haben. Für eine fundierte Entscheidung im Unternehmenskontext sollten künftige Untersuchungen daher neben technischen Leistungskennzahlen zwingend auch eine detaillierte Kosten-Nutzen-Analyse einbeziehen.
+
+\section{Weiterführende Forschung und Potenzial im Audit}
+
+Für die zukünftige Entwicklung besteht erhebliches Potenzial sowohl auf technischer als auch auf prozessualer Ebene. Die Integration agentenbasierter Workflows, wie sie von Wingman angeboten wird, verspricht eine weitere Steigerung der Automatisierung und Genauigkeit in der Dokumentanalyse. Daneben ist von erheblichem Erkenntnisgewinn durch den Einsatz multimodaler \acp{LLM} auszugehen, deren Fähigkeiten zur ganzheitlichen Verarbeitung komplexer Dokumente und visueller Elemente sich rasant weiterentwickeln. Auch der klassische Ansatz (\ac{OCR} + \ac{LLM}) bleibt relevant, insbesondere angesichts der überdurchschnittlichen Performance von Qwen3 bei Flowchart-Dokumenten.
+
+Für die Praxis empfiehlt sich, die Entwicklung des Marktes weiter zu beobachten und regelmäßig neue Tools und Modelle zu evaluieren. Open-Source-Modelle wie Qwen3 bieten Unternehmen die Chance, eigene, maßgeschneiderte Audit-Lösungen mit geringeren Lizenzkosten und hoher Flexibilität zu implementieren. In jedem Fall ist eine enge Verzahnung von technischer Innovation und Audit-Expertise Voraussetzung für einen nachhaltigen Erfolg \ac{KI}-gestützter Auditprozesse.  
+
+Da in dieser Arbeit ausschließlich deutschsprachige Testdokumente erstellt und untersucht wurden, sollte ein vergleichbarer Versuch auch mit englischsprachigen Dokumenten durchgeführt werden. Möglicherweise ergeben sich dabei abweichende Ergebnisse, etwa aufgrund unterschiedlicher Modelloptimierungen oder sprachspezifischer Besonderheiten in der Dokumentstruktur.

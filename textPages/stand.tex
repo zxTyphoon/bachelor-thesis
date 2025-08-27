@@ -1,0 +1,40 @@
+\chapter{Stand der Technik}
+\label{sec:stand}
+
+\section{Überblick über aktuelle KI-Tools zur Dokumentanalyse}
+
+Die automatisierte Dokumentanalyse entwickelt sich zunehmend zu einem Zusammenspiel aus \ac{OCR} und \acp{LLM}. \ac{OCR} überführt gescannte oder bildhafte Quellen in durchsuchbaren Text, \acp{LLM} verdichten und bewerten Inhalte und können Ergebnisse strukturiert ausgeben. Fortschritte bei multimodalen Modellen erlauben die Berücksichtigung von Layout, Tabellen oder grafischen Elementen wie Flowcharts, was die Bearbeitung heterogener Unternehmensdokumente deutlich erleichtert \autocite{deepmind_gemini2.5_2025}. Studien zeigen zugleich, dass die Qualität der \ac{OCR} einen spürbaren Einfluss auf nachgelagerte Analyseschritte hat, da Erkennungsfehler unmittelbar in die \ac{LLM}-Verarbeitung einfließen \autocite{liu2024}. In der Praxis setzen sich daher Pipelines durch, die Texterkennung, gezieltes Prompt-Design und fallbezogenes Einbinden von Hintergrundwissen kombinieren \autocites{icld3ie2023}{jm3}.
+
+\subsection{Kommerzielle Enterprise-Lösungen}
+
+Kommerzielle Plattformen integrieren \ac{OCR}, \ac{LLM}-Analyse und Workflow-Funktionen in einer Anwendungsumgebung, die sich über standardisierte Schnittstellen an Dokumentenmanagement und Identity-Management anbinden lässt. Typische Leistungsmerkmale sind lange Kontextfenster, robuste Extraktion aus komplexen Layouts und strukturierte Ausgaben, etwa als Tabellen oder JSON. Anbieter adressieren zusätzlich betriebliche Anforderungen wie Protokollierung, Rollen- und Rechtemodelle sowie Versionierung der Ergebnisse. Der unmittelbare Vorteil liegt in kurzer Einführungszeit und geringem Entwicklungsaufwand. Dem steht ein reduzierter Anpassungsspielraum gegenüber, der sich aus Lizenz- und Plattformvorgaben ergibt. Einige Lösungen positionieren On-Premise-Varianten, um Datenhaltung und Compliance in regulierten Umgebungen zu unterstützen \autocites{mistral_documentai}{deepmind_gemini2.5_2025}.
+
+\subsection{Open-Source-Modelle}
+
+Open-Source-\acp{LLM} haben in den vergangenen Jahren stark an Reife gewonnen. Verbreitete Modellfamilien wie LLaMA und Qwen bieten Varianten mit unterschiedlicher Parametrisierung und Kontextlänge, die für Aufgaben wie Zusammenfassung, Klassifikation und strukturierte Extraktion eingesetzt werden können \autocites{llama31}{qwen3_blog}. Der größte Mehrwert liegt in der Kontrolle über Datenflüsse und in der Möglichkeit, Workflows fein auf die eigene Domäne anzupassen. Dafür sind Betrieb und Wartung anspruchsvoller, da Infrastruktur, Monitoring und Updates unternehmenseigen verantwortlich sind. Für auditnahe Szenarien sind insbesondere Kontextlänge, Stabilität bei langen Eingaben sowie begründete und reproduzierbare Ausgaben entscheidend.
+
+\subsection{OCR-spezialisierte Lösungen}
+
+\ac{OCR} ist die Grundlage, wenn Informationen nicht als durchsuchbarer Text vorliegen. Klassische Engines wie \emph{Tesseract} sind breit einsetzbar und gut dokumentiert \autocite{tesseract}. Tiefenlernende Ansätze wie \emph{EasyOCR} erhöhen die Robustheit gegenüber variierenden Layouts, Schriftarten und Bildqualitäten, was in realen Dokumentbeständen häufig ausschlaggebend ist \autocites{sriharsha2024_easyocr}{jaidedai_easyocr}. Forschungsergebnisse deuten darauf hin, dass \acp{LLM} zusätzlich zur \ac{OCR}-Postkorrektur und zur Benennung erkannter Unsicherheiten genutzt werden können, was die Qualität der Texteingaben für nachgelagerte Analysen verbessert \autocites{veniga2024}{greif2025}. Damit wächst \ac{OCR} von einem isolierten Vorverarbeitungsschritt zu einem Bestandteil integrierter, evidenzbasierter Dokumentenpipelines.
+
+\section{Einsatz von KI-Technologien im Audit bei Freudenberg}
+\label{sec:einsatz-ki-freudenberg}
+
+\subsection{Status quo ohne KI-Unterstützung}
+
+Zu Beginn eines Audits werden Prozessdokumente wie Guidelines oder \acp{SOP} angefordert und gegen ein Prüfschema geprüft. In der Praxis sind die Unterlagen häufig heterogen aufgebaut. Neben Fließtext treten Flowcharts und eingebettete Grafiken auf, was die zügige Erfassung der Kernaussagen und die konsistente Bewertung erschwert. Fehlt durchsuchbarer Text, verlängert sich die Erstprüfung, da Inhalte zuerst zuverlässig extrahiert werden müssen.
+
+\subsection{Aktuelle KI-Initiative}
+
+Die Initiative prüft den Nutzen \ac{KI}-gestützter Unterstützung in der frühen Audit-Phase. Ziel ist erstens eine prägnante Zusammenfassung der Prozessbeschreibung und zweitens eine strukturierte Vorprüfung gegen das Prüfschema mit kurzen Begründungen und Textzitaten als Nachweis. Technisch verbindet der Ansatz \ac{OCR} für die Texterzeugung aus nicht durchsuchbaren Quellen mit \acp{LLM} für die semantische Analyse. Informationsbausteine werden über In-Context-Beispiele und dokumentnahe Demonstrationen eingebracht \autocite{icld3ie2023}. Multimodale Fähigkeiten erleichtern die Verarbeitung von Flowcharts und komplexeren Layouts \autocite{deepmind_gemini2.5_2025}. Der Vergleich von Enterprise- und Self-Hosting-Ansätzen erfolgt mit Blick auf Leistungsfähigkeit, Integrationsaufwand und Governance, ohne eine Architekturpräferenz festzulegen.
+
+\section{Vergleich mit anderen Unternehmen und Forschungsstand}
+\label{sec:vergleich-forschung}
+
+\subsection{Externe Best Practices}
+
+In vielen Unternehmen haben sich Prozessketten etabliert, die \ac{OCR}-Vorverarbeitung, \ac{LLM}-basierte Zusammenfassung und regelgeleitete Bewertung entlang von Prüfkatalogen verbinden. Für domänenspezifisches Wissen wird Retrieval-Augmented Generation eingesetzt, damit Richtlinien und interne Policies explizit berücksichtigt werden \autocite{jm3}. Reife Setups verankern die Arbeitsschritte in Rechtekonzepten und Protokollen, sodass Prüfpfade nachvollziehbar bleiben. Branchenberichte weisen auf eine hohe Adoptionsdynamik hin. Der Anteil der Unternehmen, die \ac{KI} im Finanzreporting einsetzen, liegt bei 72\,\% und soll bis 2027 auf 99\,\% steigen \autocite{V7AuditGuide2025}.
+
+\subsection{Forschung zu LLMs im Audit-Umfeld}
+
+Die Literatur belegt den Nutzen \acp{LLM} für Zusammenfassung, strukturierte Extraktion und Konsistenzprüfungen in dokumentzentrierten Aufgaben. In-Context-Learning mit dokumentnahen Demonstrationen verbessert die Übertragung auf neue Vorlagen und erhöht die Stabilität der Extraktion \autocite{icld3ie2023}. Arbeiten zur \ac{OCR}-Postkorrektur zeigen, dass \acp{LLM} erkannte Artefakte glätten und damit die Basis für nachgelagerte Bewertungen verbessern können \autocite{veniga2024,greif2025}. Multimodale Modelle erweitern diese Ansätze auf Layouts und grafische Strukturen und unterstützen lange Kontexte sowie strukturierte Ausgaben \autocite{deepmind_gemini2.5_2025}.

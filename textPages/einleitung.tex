@@ -1,0 +1,43 @@
+\chapter{Einleitung}
+\label{einleitung}
+
+\section{Motivation}
+
+Mit der fortschreitenden Digitalisierung stehen Unternehmen zunehmend vor der Aufgabe, große Mengen komplexer Dokumente effizient, zuverlässig und regelkonform zu verarbeiten. Im Audit-Umfeld ist dies besonders relevant, da die Prüfung unterschiedlichster Dokumenttypen höchste Genauigkeit und vollständige Nachvollziehbarkeit erfordert. Klassische, manuell geprägte Verfahren stoßen hierbei an ihre Grenzen: Sie sind ressourcenintensiv, fehleranfällig und nur begrenzt skalierbar.
+
+Vor diesem Hintergrund rücken \ac{LLM}-basierte \ac{OCR}- und Dokumentanalyse-Technologien verstärkt in den Fokus. Sie versprechen, Dokumente automatisiert zu erfassen, Inhalte strukturiert zu extrahieren und selbst anspruchsvolle Prüfungen effizient zu unterstützen. Die tatsächliche Leistungsfähigkeit dieser Systeme im Hinblick auf Audit-Anforderungen ist bisher nur in Einzelfällen wissenschaftlich untersucht und Gegenstand aktueller Forschung und Diskussion \autocite{liu2024}.
+
+Die Freudenberg Gruppe, ein global agierendes Technologieunternehmen mit rund 52.000 Mitarbeitenden und einem Umsatz von 11{,}95 Milliarden Euro im Jahr 2024 \autocite{freudenberg2024}, bietet ein praxistaugliches Umfeld für die Erprobung und Bewertung solcher Innovationen. Die konzernweite IT-Strategie und digitale Innovationsprojekte werden durch die \ac{CIT} der Freudenberg SE verantwortet. Innerhalb der \ac{CIT} verfolgt das Team \textit{Corporate Digital Business Innovation} das Ziel, neue Technologien mit klarem Mehrwert für die Unternehmenspraxis zu identifizieren, zu erproben und einzuführen. Die vorliegende Arbeit ist in diesem Kontext angesiedelt und untersucht, wie aktuelle KI-gestützte Dokumentanalyse-Tools Auditprozesse bei Freudenberg unterstützen können.
+
+Die organisatorische Struktur von Freudenberg ist in Abbildung~\ref{fig:freudenberg_org} dargestellt. Die strategische Leitung erfolgt durch die \ac{FCo}, während die operative Steuerung bei der Freudenberg SE liegt. Die \ac{CIT} verantwortet gruppenweite IT-Innovationen und strategische Digitalisierungsinitiativen, einschließlich des Einsatzes neuer KI-basierter Lösungen im Audit-Bereich.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{img/freudenberg_org.png}
+    \caption{Organisatorischer Aufbau der Freudenberg Gruppe \autocite{freudenberg2023}}
+    \label{fig:freudenberg_org}
+\end{figure}
+
+\section{Zielsetzung}
+
+Das Ziel dieser Bachelorarbeit ist die systematische Evaluation von \ac{LLM}-basierten \ac{OCR}- und Dokumentanalyse-Tools hinsichtlich ihres Nutzens für Audit-Prozesse bei Freudenberg. Untersucht werden kommerzielle Enterprise-Lösungen, Open-Source-Modelle und spezialisierte \ac{OCR}-Tools, um ein möglichst vollständiges Bild aktueller Technologien und deren Praxistauglichkeit zu erhalten.
+
+Zur Beantwortung dieser Zielsetzung werden folgende Forschungsfragen formuliert:
+\begin{enumerate}
+    \item Welchen Mehrwert bieten \acp{LLM} und Chatbot-basierte Ansätze im Audit-Prozess im Vergleich zu etablierten manuellen Verfahren?
+    \item Welche der betrachteten Tools erzielen die besten Ergebnisse in Bezug auf Genauigkeit, Zuverlässigkeit und praktischen Nutzen für die Audit-Abteilung?
+\end{enumerate}
+
+Für die Evaluation werden sowohl quantitative Metriken (z. B. \ac{OCR}-Genauigkeit, Levenshtein-Distanz, Antwortqualität der Modelle) als auch qualitative Kriterien (z. B. Praxistauglichkeit, Limitationen, organisatorische Herausforderungen) herangezogen. Ein besonderer Schwerpunkt liegt auf dem Vergleich unterschiedlich gehosteter Lösungen sowie der Ableitung praxisnaher Empfehlungen für den zukünftigen Einsatz solcher Technologien.
+
+\section{Aufbau der Arbeit}
+
+Kapitel~\ref{sec:grundlagen} vermittelt die fachlichen und technischen Grundlagen der \ac{OCR}-, Dokumentanalyse- und KI-Technologien sowie der eingesetzten Evaluationsmethoden und rechtlichen Rahmenbedingungen.
+
+Kapitel~\ref{sec:stand} gibt einen Überblick über den aktuellen Stand der Technik, stellt bestehende KI-Initiativen bei Freudenberg vor und beleuchtet externe Best Practices sowie relevante Forschungsergebnisse.
+
+Kapitel~\ref{sec:evaluation} beschreibt das methodische Evaluationsdesign, die Auswahl der Anwendungsfälle und Testdokumente, die Kriterien für die Toolauswahl, die Testumgebung sowie die angewandten Bewertungsverfahren.
+
+Kapitel~\ref{sec:durchfuehrung} dokumentiert die praktische Durchführung des Experiments, die erzielten Ergebnisse und deren vergleichende Analyse.
+
+Kapitel~\ref{sec:fazit_ausblick} fasst abschließend die zentralen Erkenntnisse zusammen, beantwortet die Forschungsfragen und diskutiert Limitationen, Implikationen sowie Potenziale für zukünftige Forschung und Praxis.

@@ -1,0 +1,96 @@
+
+
+--- Seite 1 ---
+
+Purchasing Guideline (Flowchart)
+
+Purpose
+
+Diese Richtlinie definiert die Mindestanforderungen für den gesamten Beschaffungsprozess von
+Waren und Dienstleistungen, einschließlich Pflicht zur Nutzung von Bestellanforderungen (Purchase
+Requisitions) und Bestellungen (Purchase Orders, POs), Ausnahmen, Genehmigungsregeln und
+
+Compliance-Anforderungen.
+
+Scope
+
+Gilt für alle Geschäftseinheiten und Business Groups (BGs) der Freudenberg-Gruppe weltweit.
+Vorgaben sind mit der IFRS- und BG-Guideline abgestimmt.
+
+Definitions
+
+e Purchase Requisition (BANF): Interne Bedarfsmeldung zur Einleitung des
+Beschaffungsprozesses
+
+«e Purchase Order (PO): Verbindliche Bestellung gegenüber dem Lieferanten
+
+«e Non-PO Purchase: Ausnahme, z.B. bei Notfällen, Einzelgenehmigung durch Bereichsleitung
+notwendig
+
+« 3-Quote-Rule: Vergleich von mindestens drei Angeboten bei Beschaffung ab 5kK€
+
+« 4-Augen-Prinzip: Jede PO sowie Änderungen daran müssen von zwei autorisierten
+Mitarbeitenden geprüft und freigegeben werden
+
+Version Control
+
+. rl Genehmigt
+Version Datum Änderungen Autor
+von
+S.
+1.0 01.07.2024  Erstversion A. Beispiel
+
+Mustermann
+
+
+--- Seite 2 ---
+
+Genehmigt
+
+Version Datum Änderungen Autor
+von
+Ergänzung Compliance und Non- S. \
+1.1 29.07.2025 B. Prüfer
+PO Prozess Mustermann
+Responsibilities
+Rolle Aufgabe
+Bedarfsträger Erfassung des Bedarfs, ggf. Lieferantenvorschlag
+Buver Erstellung von RFQs und POs, Angebotsvergleich, Compliance-Checks,
+u ..
+u Überwachung offener POs
+Commodity Vertragsverhandlung, Genehmigung ab 10 K€, Auswahl von
+Manager Rahmenverträgen
+Quality Lieferantenaudit, ESG-Bewertung
+Bereichsleitung Genehmigung von Non-PO Käufen und von Ausnahmen
+Procedure
+
+Das nachfolgende Flowchart zeigt alle kritischen Schritte des Beschaffungsprozesses:
+
+
+--- Seite 3 ---
+
+
+
+--- Seite 4 ---
+
+PO im System erstellen
+
+Freigabe mit Vier-Augen-
+Prinzip; gilt auch für
+Änderungen
+
+STCs abweichend?
+
+
+
+--- Seite 5 ---
+
+jährlich prüfen und gef.
+aktualisieren
+
+|
+
+Veröffentlichung im
+Intranet, Mitarbeitende
+per E-Mail informieren
+

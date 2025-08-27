@@ -1,0 +1,175 @@
+\chapter{Evaluationsdesign}
+\label{sec:evaluation}
+
+\section{Zielsetzung der Evaluation}
+\label{sec:zielsetzung-der-evaluation}
+
+Die Zielsetzung der experimentellen Evaluation besteht darin, die Eignung und Leistungsfähigkeit ausgewählter Kombinationen aus \ac{OCR}- und \ac{LLM}-basierten Dokumentanalyse-Tools im spezifischen Kontext der Audit-Prozesse bei Freudenberg unter kontrollierten Bedingungen systematisch zu untersuchen.
+
+Im Mittelpunkt stehen dabei die folgenden Fragen:
+\begin{enumerate}
+	\item Inwieweit liefern Large Language Modelle (\acp{LLM}) und Chatbot-basierte Ansätze tatsächlich einen messbaren Mehrwert im Vergleich zum aktuellen Status quo der Auditpraxis?
+	\item Welche der in die Evaluation einbezogenen Tool-Kombinationen erweist sich hinsichtlich Genauigkeit, Zuverlässigkeit und Nutzerorientierung als am besten geeignet für die Audit-Abteilung?
+\end{enumerate}
+
+Durch die Beantwortung dieser Evaluationsfragen soll nachvollziehbar aufgezeigt werden, in welchen Anwendungsbereichen die Integration dieser Technologien den Audit-Prozess effizienter und qualitativ hochwertiger gestalten kann. Zugleich wird differenziert betrachtet, ob kommerzielle Enterprise-Lösungen im Vergleich zu selbst gehosteten Open-Source-Ansätzen einen signifikanten Mehrwert bieten oder ob eine Eigenentwicklung unter bestimmten Rahmenbedingungen ebenso sinnvoll sein kann.
+
+Die Ergebnisse der Evaluation dienen somit als fundierte Entscheidungsgrundlage für die Audit-Abteilung sowie das Management und die Corporate-IT bei der Auswahl, Einführung und Weiterentwicklung von KI-basierten Dokumentanalyse-Lösungen im Audit-Kontext.
+
+\section{Anwendungsfall - Analyse von Prozessdokumentationen}
+\label{sec:anwendungsfall-prozessdokumentationen}
+
+\subsection{Ziel und Kontext}
+Im Rahmen eines Audits stellt die initiale Prüfung und Analyse von Prozessdokumentationen oder Guidelines einen wesentlichen ersten Schritt dar. Diese Dokumente, die vom jeweiligen Verantwortlichen einer Business Group oder Abteilung zur Verfügung gestellt werden, bilden die Grundlage für die Bewertung der Einhaltung festgelegter Mindestanforderungen gemäß eines Prüfschemas. Aufgrund von Erfahrungen bei Freudenberg zeigt sich jedoch, dass eingereichte Prozessbeschreibungen oft unstrukturiert, komplex und schwer verständlich sein können. Ziel des Einsatzes eines Chatbot-Systems ist es, den Auditoren die Auswertung dieser Dokumente zu erleichtern. Dabei soll der Chatbot erstens die eingereichten Dokumente verständlich zusammenfassen und zweitens automatisiert prüfen, inwieweit sie die Anforderungen des Prüfschemas erfüllen. Dies ermöglicht dem Auditor eine effiziente Vorabprüfung und fokussierte Detailprüfung.
+
+\subsection{Datenbasis}
+
+Für die Evaluation wurden vier typische Audit-Prozessbereiche ausgewählt: Credit Limit Guideline, Payment Terms Guideline, Purchasing Guideline sowie Travel Policy. Für jeden dieser Bereiche wurde zunächst eine vollständige, am jeweiligen Prüfschema orientierte Prozessbeschreibung in Markdown erstellt. Um unterschiedliche Dokumenttypen und -strukturen abzubilden, entstanden jeweils zwei Varianten pro Prozess: eine Standardversion mit rein textlicher Prozessbeschreibung sowie eine Variante, bei der zentrale Prozessabschnitte durch Flowcharts (basierend auf Mermaid-Codeblöcken) ersetzt wurden, wobei der fachliche Inhalt jeweils identisch blieb.
+
+Die Flowcharts wurden automatisiert aus dem Markdown extrahiert und mit Puppeteer\footnote{\url{https://pptr.dev}} in PNG-Grafiken umgewandelt. Anschließend wurden die erzeugten Screenshots an passender Stelle in das jeweilige Prozessdokument eingefügt, um ein praxisnahes Dokumentenlayout zu simulieren. Abschließend erfolgte die Umwandlung aller Markdown-Dateien in ein PDF-Format. Die Dokumentenbasis bestand somit aus acht Dokumenten: jeweils eine Variante mit und ohne Flowchart pro Prozessbereich.
+
+\subsection{Fehlerszenarien und Prüfschemata}
+
+Zur realitätsnahen Bewertung der Analysefähigkeiten der untersuchten Systeme wurde jedes der acht Ausgangsdokumente dupliziert und in jede dieser Kopien gezielt zwei prüfschemarelevante Fehler integriert. Die Auswahl der Fehler orientierte sich systematisch an den jeweiligen Prüfschemata, die für jeden Audit-Bereich spezifische Mindestanforderungen und Prüfungskriterien vorgeben. Eingebaute Fehler betrafen beispielsweise das Fehlen expliziter Frequenzangaben für regelmäßige Überprüfungen, das Weglassen des Vier-Augen-Prinzips bei kritischen Entscheidungen oder unvollständige Abläufe im Kontext von Compliance-Prüfungen. Ziel war es, ausschließlich solche Mängel zu simulieren, die durch eine sorgfältige Anwendung des Prüfschemas klar identifizierbar sind.
+
+Die Prüfschemata dienten sowohl als Grundlage für die Dokumentenerstellung als auch als Bewertungsmaßstab; entscheidend ist die Fähigkeit der getesteten Systeme, die darin definierten Anforderungen zuverlässig zu erkennen und zu bewerten.
+
+Durch die gezielte Erstellung fehlerhafter Dokumentvarianten ergab sich eine finale Datenbasis von 16 Testdokumenten. Eine vollständige Übersicht aller eingeführten Fehler findet sich im \autoref{anhang:faults}. Die zugrundeliegenden Prüfschemata sind im \autoref{anhang:pruefschemata} im Anhang dieser Arbeit aufgeführt.
+
+
+\section{Auswahlkriterien für OCR-Tools und LLMs}
+\label{sec:auswahlkriterien-tools}
+
+Für die Auswahl geeigneter \ac{OCR}-Tools und \acp{LLM}, die im Rahmen dieser Evaluation betrachtet werden sollen, wurden verschiedene Kriterien definiert. Diese umfassen sowohl technische als auch organisatorische Gesichtspunkte, um eine umfassende Vergleichbarkeit und Praxisrelevanz sicherzustellen.
+
+Bei der Auswahl geeigneter \ac{OCR}-Tools wurde vorrangig auf etablierte Lösungen zurückgegriffen, die in der Forschung und Praxis bereits nachweislich gute Ergebnisse hinsichtlich ihrer Erkennungsgenauigkeit liefern konnten. Von besonderer Bedeutung war dabei die Fähigkeit, Textinformationen zuverlässig aus Flowcharts und Screenshots zu extrahieren, da solche grafischen Darstellungen typischerweise Bestandteil der im Audit-Prozess eingesetzten Dokumente sind. Darüber hinaus wurde auf die Robustheit der Lösungen Wert gelegt, sodass die Tools möglichst unabhängig von Layoutvariationen, Schriftarten oder sonstigen Darstellungsunterschieden in den Dokumenten zuverlässig arbeiten. Ergänzend hierzu wurde auch die Verarbeitungsgeschwindigkeit als relevantes Kriterium betrachtet, da eine effiziente \ac{OCR}-Verarbeitung Voraussetzung für den praktikablen Einsatz im Audit-Alltag ist.
+
+Im Bereich der \acp{LLM} lag der Fokus auf der Auswahl aktueller und technologisch fortschrittlicher Modelle, um den neuesten Stand der Technik bestmöglich zu repräsentieren. Die Fähigkeit der Modelle, qualitativ hochwertige, verständliche und präzise Antworten zu generieren, stand dabei ebenso im Vordergrund wie die ausreichende Kontextlänge, um umfangreiche Dokumente vollständig und inhaltlich zusammenhängend analysieren zu können. Ein weiteres wichtiges Auswahlkriterium bildete die allgemeine Leistungsfähigkeit der Modelle, sodass sie über die spezifischen Anforderungen des Anwendungsfalls hinaus vielseitig einsetzbar und im Dauerbetrieb stabil sind.
+
+Weiterhin wurde entschieden, sowohl kommerzielle Enterprise-Lösungen als auch frei verfügbare Open-Source-Modelle in die Evaluation einzubeziehen. Dieser Ansatz ermöglicht es, nicht nur die reine technische Leistungsfähigkeit miteinander zu vergleichen, sondern auch organisatorische Aspekte wie Integrationsaufwand, Wartung und Betriebskosten kritisch zu betrachten. Dabei wurde berücksichtigt, dass für den Einsatz von Open-Source-Lösungen eine geeignete Infrastruktur vorhanden sein muss. Da bei Freudenberg hierfür ein NVIDIA A100 \ac{GPU}-Cluster zur Verfügung steht, war die notwendige technische Grundlage gegeben, um eine praxisnahe und realistische Evaluation selbst gehosteter Lösungen zu ermöglichen.
+
+Die genannten Auswahlkriterien stellen sicher, dass die Evaluationsergebnisse nicht nur theoretisch relevant sind, sondern unmittelbar für praktische Entscheidungen zur Auswahl und Implementierung geeigneter Lösungen im Audit-Prozess verwendet werden können.
+
+
+\section{Vorstellung der ausgewählten Tools}
+\label{sec:vorstellung-der-ausgewaehlten-tools}
+
+Für die Evaluation wurden drei Kategorien von Werkzeugen berücksichtigt: kommerzielle Enterprise-Lösungen, frei verfügbare \ac{LLM}-Modelle sowie bewährte \ac{OCR}-Tools. Diese Auswahl gewährleistet eine ausgewogene Analyse, die sowohl technologische Vielfalt als auch praxisnahe Einsatzszenarien abbildet.
+
+\subsection{Kommerzielle Enterprise-Lösungen}
+Im Mittelpunkt der Untersuchung standen zwei moderne Enterprise-Lösungen: der Chatbot \emph{Wingman}, der auf multimodalen Gemini-Modellen basiert, sowie \emph{Mistral DocumentAI}.
+
+\emph{Wingman} wurde \ac{FCo} im Rahmen eines \acp{PoC} erprobt. Das System integriert sich nahtlos in \emph{SharePoint} und ermöglicht die effiziente Extraktion von Informationen aus umfangreichen Dokumentensammlungen. Es unterstützt multimodale Eingaben mit hoher Kontextlänge und verwendet standardmäßig \emph{Gemini~2.5~Flash}, das erweiterte \emph{Thinking}-Funktionen und strukturierte Ausgabeformate bietet. Alternativ können auch die Varianten \emph{Gemini~2.0~Flash}, \emph{2.0~Flash~Lite} und \emph{2.5~Pro} genutzt werden. \autocites{gemini25flash}[S.~1--10]{deepmind_gemini2.5_2025}.
+
+\emph{Mistral DocumentAI} kombiniert leistungsfähige \ac{OCR}-Verfahren mit einer nachgelagerten \ac{LLM}-Analyse. Die Lösung ist für den Unternehmenseinsatz konzipiert, unterstützt einen On-Premise-Betrieb und verspricht eine hohe Texterkennungsgenauigkeit bei gleichzeitig schneller Verarbeitung auch großer Dokumentmengen \autocite{mistral_documentai}.
+
+\subsection{Open-Source-LLMs}
+Für die Evaluation wurden zwei moderne Open-Source-Modelle ausgewählt, welche aktuelle Forschungstrends widerspiegeln und gute Leistungswerte bieten: \emph{Qwen3:8B} und \emph{LLaMA~3.1:8B}.
+
+\emph{Qwen3:8B Instruct} ist unter der Apache-2.0-Lizenz verfügbar und überzeugt durch lange Kontextfenster, hohe Multilingualität und effiziente Inferenz \autocite{qwen3_blog}.
+\emph{LLaMA~3.1:8B} bietet eine ausgewogene Kombination aus Leistung, Effizienz und Kosten und ist besonders für dialogorientierte Anwendungen mit niedriger Latenz optimiert \autocite{llama31}.
+
+\subsection{OCR-Tools}
+Für die Texterkennung wurden zwei etablierte Werkzeuge eingesetzt: \emph{Tesseract} und \emph{EasyOCR}. Beide Tools sind in der Praxis weit verbreitet, stabil und robust gegenüber variierenden Dokumentlayouts.
+
+\emph{Tesseract} ist eine Open-Source-\ac{OCR}-Engine unter Apache 2.0, die mehr als 100 Sprachen unterstützt und durch Schulung mit eigenen Trainingsdaten an spezifische Anforderungen angepasst werden kann. Sie bietet eine hohe Genauigkeit und eignet sich besonders für strukturierte Dokumente mit guter Bildqualität \autocite{tesseract}.
+
+\emph{EasyOCR} ist eine Python-Bibliothek, die auf modernen Deep-Learning-Verfahren basiert und mehr als 80 Sprachen unterstützt. Sie lässt sich leicht in bestehende Workflows integrieren und überzeugt durch hohe Erkennungsleistung insbesondere bei komplexen Dokumenten mit variierendem Layout. \autocite[S. 1844 ff.]{sriharsha2024_easyocr} \autocite{jaidedai_easyocr}
+
+\section{Testumgebung und Workflow}
+\label{sec:testumgebung-und-workflow}
+
+Die Evaluation der ausgewählten \ac{OCR}- und \ac{LLM}-basierten Dokumentanalyse-Tools erfolgte in einer kontrollierten Testumgebung, die sowohl lokal ausgeführte Open-Source-Modelle als auch Cloud- bzw. Web-basierte Enterprise-Lösungen umfasste. Ziel war es, die Testbedingungen so zu gestalten, dass die Leistungsfähigkeit der einzelnen Komponenten isoliert bewertet werden kann und gleichzeitig ein praxisnaher Vergleich zwischen den unterschiedlichen Lösungsansätzen möglich ist.
+
+\subsection{Hardware- und Systemumgebung}
+Die selbst gehosteten Open-Source-Modelle wurden auf einem lokalen System ausgeführt, das mit einem AMD~Ryzen~7~3700X (8~Kerne, 16~Threads, Basistakt~4,2\,GHz) sowie 32\,GB Arbeitsspeicher ausgestattet ist. Als Grafikkarte kam eine AMD~Radeon~RX~5700~XT mit 8\,GB dediziertem Speicher zum Einsatz.
+Diese Konfiguration ermöglichte die Ausführung der gewählten 8B-Parameter-Modelle über \texttt{ollama}\footnote{\url{https://ollama.com}}, war jedoch hinsichtlich Geschwindigkeit und Parallelisierung deutlich limitierter als ein Betrieb auf \ac{GPU}-Clustern. Ein produktiver Einsatz selbst gehosteter Modelle würde daher perspektivisch auf dem im Unternehmen vorhandenen NVIDIA~A100-\ac{GPU}-Cluster erfolgen.
+Die kommerziellen Enterprise-Lösungen wurden nicht lokal betrieben: Der Proof-of-Concept von Wingman stand über eine Weboberfläche zur Verfügung, während Mistral~DocumentAI über die öffentliche Chatoberfläche „Le~Chat“ getestet wurde, da dies laut Anbieter dieselbe Modellbasis verwendet und für Evaluationszwecke ausreichend repräsentativ ist.
+
+\subsection{Software-Setup}
+Für die lokale Testumgebung wurde Python~3.12 verwendet. Die \ac{OCR}-Verarbeitung erfolgte mithilfe der Bibliotheken \texttt{pytesseract} (Tesseract), \texttt{easyocr} sowie \texttt{pdf2image}\footnote{\url{https://github.com/Belval/pdf2image}} und \texttt{poppler}\footnote{\url{https://poppler.freedesktop.org}} zur Konvertierung von PDF-Dokumenten in Bilddateien. Die Interaktion mit den lokal laufenden \acp{LLM} wurde über \texttt{ollama} und die Python-Bibliothek \texttt{requests}\footnote{\url{https://requests.readthedocs.io}} automatisiert.
+Die Enterprise-Lösungen wurden hingegen manuell getestet, da sie über eigene Web-Frontends verfügen und in diesem Projekt nicht in lokale Workflows integriert wurden.
+
+\subsection{Workflow der Evaluation}
+Der Workflow zur Vorbereitung und Durchführung der Evaluation folgt einer klar strukturierten Abfolge, die eine konsistente und vergleichbare Analyse der verschiedenen Tool-Kombinationen sicherstellt. Zunächst wurden die Testdokumente in Markdown erstellt, um eine konsistente inhaltliche Basis zu gewährleisten, und anschließend in PDF-Dateien umgewandelt. Varianten mit Prozessvisualisierung wurden zusätzlich um Flowcharts in Form von PNG-Screenshots ergänzt, um realistische Audit-Dokumente zu simulieren und die Bildverarbeitungsfähigkeiten der Modelle einzubeziehen.
+
+Diese PDF-Dokumente konnten im Anschluss direkt für die Evaluation der Enterprise-Lö\-sung\-en verwendet werden. Die Testung erfolgte dabei manuell über die jeweiligen Weboberflächen der Anbieter.
+
+Für die Self-Hosting-Variante wurden die PDF-Dateien im nächsten Schritt mithilfe von Tesseract und EasyOCR einer \ac{OCR}-Verarbeitung unterzogen. Die dabei erzeugten Rohtexte wurden bereinigt und normalisiert, hierzu zählten insbesondere die Entfernung von Kopf- und Fußzeilen, die Vereinheitlichung von Groß- und Kleinschreibung sowie das Beseitigen überflüssiger Leerzeichen. Diese Standardisierung war essenziell, um sowohl die Vergleichbarkeit zwischen den \ac{OCR}-Tools herzustellen als auch die Qualität der Eingaben für die nachfolgende Analyse mit den \acp{LLM} sicherzustellen.
+
+Anschließend wurden die aufbereiteten Texte an die ausgewählten \acp{LLM} übergeben. Dabei wurden zunächst die mittels \ac{OCR} gewonnenen Rohtexte aus beiden Tools (Tesseract und EasyOCR) miteinander verglichen. Basierend auf den erzielten Erkennungsraten und der Textqualität wurde insgesamt das bessere \ac{OCR}-Tool ausgewählt und ausschließlich dieses für die weitere Analyse mit den Open-Source-\acp{LLM} verwendet. Die gesamte Auswertung der Open-Source-Modelle erfolgte automatisiert über Python-Skripte, welche die Prompts versendeten, die Modellantworten abgerufen und die Bearbeitungszeit pro Dokument protokolliert haben.
+
+Zum Abschluss des Workflows wurden sämtliche Analyseergebnisse strukturiert dokumentiert. Neben den im Markdown-Format gespeicherten Modellantworten wurde eine konsolidierte Excel-Datei erstellt, die die zusammenfassenden Beschreibungen, die tabellarische Bewertung der Prüfschemata sowie die Bearbeitungszeiten enthielt. Diese strukturierte Ergebnisaufzeichnung ermöglicht eine effiziente qualitative und quantitative Auswertung in den folgenden Kapiteln, ohne dass eine erneute Durchführung der Modellabfragen erforderlich ist.
+
+\subsection{Visualisierung des Workflows}
+Abbildung~\ref{fig:workflow-evaluation} illustriert den Gesamtprozess der Evaluation von der Dokumentenvorbereitung bis zur strukturierten Ergebniserfassung. Die klare Trennung der Schritte ermöglicht es, die \ac{OCR}- und \ac{LLM}-Komponenten unabhängig voneinander zu bewerten und anschließend in Kombination zu betrachten.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+			node distance=1cm and 0.5cm,
+			>=latex,
+			block/.style={
+					rectangle,
+					draw,
+					rounded corners,
+					align=center,
+					minimum width=4cm,
+					minimum height=1cm
+				}
+		]
+		% Knoten
+		\node[block] (docs) {Dokumenterstellung \\ \& PDF-Konvertierung};
+
+		% Linker Pfad: Enterprise
+		\node[block, below left=of docs, xshift=-1cm] (enterprise)
+		{Enterprise-Tool \\ Analyse \\ (Web-Oberfläche)};
+
+		% Rechter Pfad: Self-Hosting
+		\node[block, below right=of docs, xshift=1cm] (ocr)
+		{OCR-Verarbeitung \\ (Tesseract/EasyOCR)};
+		\node[block, below=of ocr] (norm)
+		{Textbereinigung \\ \& Normalisierung};
+		\node[block, below=of norm] (llm)
+		{LLM-Analyse \\ (Open-Source)};
+
+		% Zusammenführung
+		\node[block, below=of docs, yshift=-6cm] (result)
+		{Strukturierte \\ Ergebniserfassung \\ (Markdown/Excel)};
+
+		% Verbindungen
+		\draw[->] (docs) -- (enterprise);
+		\draw[->] (docs) -- (ocr);
+		\draw[->] (ocr) -- (norm);
+		\draw[->] (norm) -- (llm);
+		\draw[->] (llm) |- (result);
+		\draw[->] (enterprise) |- (result);
+	\end{tikzpicture}
+	\caption{Workflow der Evaluation}
+	\label{fig:workflow-evaluation}
+\end{figure}
+
+\section{Evaluationsmetriken}
+\label{sec:evaluationsmetriken}
+
+Die Bewertung der Leistungsfähigkeit der untersuchten \ac{OCR}- und \ac{LLM}-basierten Tools erfolgt anhand eines mehrstufigen Metrikensystems, das sowohl quantitative als auch qualitative Kriterien berücksichtigt. Ziel ist es, eine differenzierte und nachvollziehbare Beurteilung der technischen Präzision sowie der inhaltlichen Ergebnisqualität zu ermöglichen.
+
+\subsection{Quantitative Bewertung}
+
+Im Bereich der \ac{OCR}-Komponenten lag der Schwerpunkt auf der objektiven Messung der Texterkennungsgenauigkeit. Hierfür kamen die Zeichenfehlerrate (\ac{CER}) sowie die \emph{Levenshtein-Distanz} zum Einsatz, wie in Abschnitt~\ref{sec:levenshtein_cer} definiert. 
+
+Die Berechnungen erfolgten mit der Python-Funktion \texttt{Levenshtein.distance} aus dem GitHub-Repository \emph{Levenshtein}, wobei jeweils die vollständig bereinigten und normalisierten Texte verglichen wurden \autocite{rapidfuzz_levenshtein}. Diese Vorgehensweise gewährleistet eine konsistente und reproduzierbare Messung der \ac{OCR}-Qualität über alle Testfälle hinweg.
+
+Für die Auswertung der \ac{LLM}-basierten Zusammenfassungen kam ein auf GPT-4o basierender Ähnlichkeitsscore zum Einsatz, bei dem jeweils zwei zusammengehörige Dokumentversionen (mit und ohne Flowchart) verglichen und durch ein Prompt nach einem semantischen Ähnlichkeitswert von 1 bis 10 bewertet wurden. Dieser Score dient zur Überprüfung der Konsistenz der Modellantworten über unterschiedliche Darstellungsformen hinweg und gibt Aufschluss über die Robustheit der \ac{LLM}-Generierung.
+
+\subsection{Qualitative Bewertung}
+
+Die qualitative Analyse der Ergebnisse erfolgte primär anhand der tabellarischen Bewertung der Prüfschemata, wie sie von den jeweiligen Modellen generiert wurde. Hierzu wurde für jede Anforderung des jeweiligen Prüfschemas vermerkt, ob diese im Dokument „erfüllt“, „teilweise erfüllt“ oder „nicht erfüllt“ wurde, ergänzt durch eine kurze Begründung sowie ein wörtliches Textzitat aus dem \ac{OCR}-Text als Nachweis. Fehlende oder unklare Anforderungen wurden explizit markiert.
+
+Ergänzend dazu wurden die Qualität der Zusammenfassungen, die Begründungstiefe und Nachvollziehbarkeit der Modellantworten sowie die Fähigkeit zur Fehlererkennung und -benennung beurteilt. Die strukturierte Ergebnisdokumentation in Excel ermöglichte es, diese qualitativen Kriterien systematisch auszuwerten und vergleichend gegenüberzustellen.
+
+\subsection{Methodische Einschränkungen}
+
+Die Validität der quantitativen Metriken ist abhängig von der Qualität der Referenzdaten und der gewählten Normalisierungsstrategien. Bei der Bewertung der \ac{LLM}-Ausgaben ist insbesondere zu beachten, dass semantische Qualität und inhaltliche Korrektheit mit automatisierten Scores nur eingeschränkt messbar sind. Eine abschließende Bewertung der Modellgüte erfolgt daher stets im Zusammenspiel von quantitativer Messung und qualitativer Analyse.
+
+Darüber hinaus bestehen methodische Einschränkungen im direkten Vergleich von kommerziellen Enterprise-Lösungen mit den lokal ausgeführten Open-Source-Modellen. Während Enterprise-Systeme in der Regel auf leistungsstarker Cloud-Infrastruktur betrieben werden und somit sehr große Modelle verwenden können, war die lokale Ausführung aufgrund der verfügbaren Hardware auf Modelle der Größenordnung von 8~Milliarden Parametern beschränkt. Ein direkter Leistungsvergleich ist daher nur eingeschränkt möglich, da die Unterschiede in Modellgröße und Rechenkapazität das Ergebnis maßgeblich beeinflussen können.

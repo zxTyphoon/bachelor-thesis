@@ -1,0 +1,28 @@
+credit-limit_guideline.txt: Levenshtein = 326, rel. Levenshtein = 0.0903, Truth-Länge = 3611, OCR-Länge = 3662
+credit-limit_guideline_f.txt: Levenshtein = 345, rel. Levenshtein = 0.0938, Truth-Länge = 3680, OCR-Länge = 3725
+credit-limit_guideline_flowchart.txt: Levenshtein = 625, rel. Levenshtein = 0.2150, Truth-Länge = 2907, OCR-Länge = 2896
+credit-limit_guideline_flowchart_f.txt: Levenshtein = 595, rel. Levenshtein = 0.2070, Truth-Länge = 2875, OCR-Länge = 2864
+payment-terms_guideline.txt: Levenshtein = 453, rel. Levenshtein = 0.1125, Truth-Länge = 4027, OCR-Länge = 4075
+payment-terms_guideline_f.txt: Levenshtein = 437, rel. Levenshtein = 0.1146, Truth-Länge = 3814, OCR-Länge = 3862
+payment-terms_guideline_flowchart.txt: Levenshtein = 505, rel. Levenshtein = 0.1336, Truth-Länge = 3779, OCR-Länge = 3778
+payment-terms_guideline_flowchart_f.txt: Levenshtein = 498, rel. Levenshtein = 0.1402, Truth-Länge = 3553, OCR-Länge = 3569
+purchasing_guideline.txt: Levenshtein = 488, rel. Levenshtein = 0.1356, Truth-Länge = 3598, OCR-Länge = 3711
+purchasing_guideline_f.txt: Levenshtein = 491, rel. Levenshtein = 0.1370, Truth-Länge = 3585, OCR-Länge = 3696
+purchasing_guideline_flowchart.txt: Levenshtein = 1123, rel. Levenshtein = 0.4040, Truth-Länge = 2780, OCR-Länge = 2064
+purchasing_guideline_flowchart_f.txt: Levenshtein = 1227, rel. Levenshtein = 0.4420, Truth-Länge = 2776, OCR-Länge = 1927
+travel_policy.txt: Levenshtein = 445, rel. Levenshtein = 0.1201, Truth-Länge = 3705, OCR-Länge = 3767
+travel_policy_f.txt: Levenshtein = 431, rel. Levenshtein = 0.1212, Truth-Länge = 3555, OCR-Länge = 3617
+travel_policy_flowchart.txt: Levenshtein = 494, rel. Levenshtein = 0.1385, Truth-Länge = 3566, OCR-Länge = 3585
+travel_policy_flowchart_f.txt: Levenshtein = 445, rel. Levenshtein = 0.1297, Truth-Länge = 3431, OCR-Länge = 3429
+
+--- Statistiken (absolute Distanz) ---
+Durchschnitt: 558.00
+Median:       489.50
+Min:          326.00
+Max:          1227.00
+
+--- Statistiken (relative Distanz, bezogen auf Truth-Länge) ---
+Durchschnitt: 0.1709
+Median:       0.1346
+Min:          0.0903
+Max:          0.4420

@@ -1,0 +1,225 @@
+\chapter{Grundlagen}
+\label{sec:grundlagen}
+
+\section{Herausforderungen bei der Verarbeitung von Auditing-Dokumenten}
+\label{sec:grundlagen_audit_herausforderungen}
+
+Interne Audits im Konzernkontext erfordern eine systematische und nachvollziehbare Auswertung von Richtlinien, Prozessbeschreibungen und zugehörigen Nachweisen \autocite[S.~339--341]{101108}. Ein wesentlicher Teil des Auditaufwands entfällt dabei auf das Sichten, Interpretieren und Prüfen dieser Dokumente \autocite[S.~556--567]{ROUSSY2013550}. Im Rahmen dieser Arbeit liegt der Fokus auf dem \emph{Internal Audit} bei \ac{FCo}, bei dem Dokumente aus verschiedenen Konzernfunktionen ausgewertet werden. Die Unterlagen liegen überwiegend als PDF-Dokumente vor und enthalten sowohl text- als auch grafikorientierte Inhalte.
+
+
+\subsection{Heterogenität und Strukturkomplexität von PDF-Dokumenten}
+Auditdokumente weisen in der Praxis eine hohe Layoutvielfalt auf. Neben Fließtext enthalten sie häufig Tabellen, Kästen, Kopf- und Fußzeilen, Signaturfelder sowie eingebettete Grafiken. Diese strukturelle Heterogenität erschwert eine konsistente Textextraktion und führt zu erhöhter Fehleranfälligkeit in der automatisierten Verarbeitung. Studien zur Dokumentinformations\-extraktion zeigen, dass stark variierende Layouts und fehlende explizite Strukturmarkierungen sowohl die Segmentierung als auch das nachgelagerte Parsing erheblich beeinträchtigen können \autocites{icld3ie2023}. Flussdiagramme stellen eine besondere Herausforderung dar, da sie semantische Beziehungen zwischen Prozessschritten in Form von Knoten und Kanten abbilden. Diese Prozesslogik ist für Auditbewertungen essenziell, wird durch reine Texterkennung jedoch oft nicht ausreichend erfasst. Neuere Benchmarks und technische Berichte zu multimodalen \acp{LLM} belegen, dass die Interpretation komplexer, layoutlastiger Seiten und Diagramme bislang nur eingeschränkt zuverlässig gelingt. \autocites[][S.~2--5]{liu2024}[][S.~11~ff.]{deepmind_gemini2.5_2025}
+
+\subsection{Qualitätsmängel bei OCR und Vorverarbeitung}
+Ein signifikanter Teil der Auditunterlagen liegt nicht als digital erzeugtes PDF, sondern als gescannte Reproduktion vor. Häufig treten Qualitätsmängel wie Schiefstand, Kompressionsartefakte, Wasserzeichen, Stempel oder geringe Auflösung auf. Solche Defekte erschweren die Zeichenerkennung und erhöhen die Fehlerquote. \ac{OCR}-Engines wie Tesseract verdeutlichen die starke Abhängigkeit der Erkennungsqualität von Vorverarbeitungsschritten wie Entzerrung, Rauschunterdrückung und Binarisierung \autocite[S.~633]{tesseract}.
+Jüngere Arbeiten zeigen, dass multimodale \acp{LLM} sowohl in der primären \ac{OCR} als auch in der nachgelagerten \emph{OCR-Postkorrektur} zu Verbesserungen führen können. Diese Effekte variieren jedoch stark in Abhängigkeit von Faktoren wie Layoutkomplexität, Sprachressourcen und domänenspezifischer Terminologie \autocites[][S.~5--13]{greif2025}[][S.~2~ff.]{veniga2024}.
+
+
+\section{Optical Character Recognition}
+\label{sec:grundlagen_ocr}
+
+\ac{OCR} bezeichnet den automatisierten Prozess, bei dem in Bilddaten enthaltene Schriftzeichen erkannt und in maschinenlesbaren Text überführt werden. Damit bildet \ac{OCR} die zentrale Brücke zwischen der physischen oder bildbasierten Dokumentform und der digitalen Weiterverarbeitung. In Auditprozessen ist sie von entscheidender Bedeutung, da ein erheblicher Teil relevanter Unterlagen nur als gescannte PDF-Dokumente oder Bilddateien vorliegt. Erst durch eine zuverlässige Texterkennung können diese Dokumente automatisiert durchsucht, strukturiert analysiert und für regelbasierte oder \ac{KI}-gestützte Verfahren nutzbar gemacht werden \autocites[S.~1842--1846]{sriharsha2024_easyocr}{tesseract}.
+
+\subsection{Funktionsweise klassischer OCR-Systeme}
+\label{sec:klassische_ocr}
+
+Klassische \ac{OCR}-Systeme wie Tesseract folgen einem mehrstufigen Ablauf, der auf deterministischen Algorithmen und statistischen Sprachmodellen basiert \autocites[Kap.~23]{jm3}[S.~629~ff.]{tesseract}:
+\begin{enumerate}
+	\item \textbf{Vorverarbeitung (Pre-Processing)}: Verbesserung der Bildqualität durch Entzerrung, Rauschunterdrückung, Binarisierung und Kontrastoptimierung, um ein möglichst sauberes Eingabebild zu erzeugen.
+	\item \textbf{Layout- und Zeichensegmentierung}: Identifikation und Abtrennung einzelner Textbereiche, Zeilen, Wörter und Zeichen. Dieser Schritt ist stark layoutabhängig und fehleranfällig bei komplexen Dokumentstrukturen.
+	\item \textbf{Merkmalsextraktion und Klassifikation}: Analyse visueller Eigenschaften der einzelnen Segmente (z. B. Strichstärken, Konturen) und Zuordnung zu Zeichenklassen mithilfe vordefinierter Muster oder einfacher Klassifikatoren.
+	\item \textbf{Post-Processing}: Korrektur typischer Erkennungsfehler mithilfe von Wörterbüchern, Sprachmodellen oder Heuristiken, um z. B. fehlerhafte Zeichenfolgen zu validieren oder zu ersetzen.
+\end{enumerate}
+
+Das Kernprinzip dieser Systeme besteht darin, jede Verarbeitungsstufe explizit zu modellieren und durch heuristische Regeln sowie sprachstatistische Korrekturen abzusichern. Die Stärke liegt in der hohen Interpretierbarkeit und der geringen Rechenlast. Gleichzeitig führen jedoch Layoutkomplexität, niedrige Auflösung oder ungewöhnliche Schriftarten schnell zu Erkennungsfehlern.
+
+Tesseract als einer der bekanntesten Vertreter kombiniert deterministische Segmentierungsroutinen mit einem Wörterbuch-basierten Korrekturmodul \autocite[S.~41~ff.]{tesseract-study}. Diese Architektur ermöglicht robuste Ergebnisse bei klar strukturierten, hochwertigen Dokumenten, stößt jedoch bei komplexen Layouts und Bildstörungen an ihre Grenzen.
+
+\subsection{Fortschritte durch LLM- und Deep-Learning-basierte OCR-Systeme}
+\label{sec:ocr_llm_fortschritte}
+
+Mit dem Einzug tiefer neuronaler Netze und multimodaler \acp{LLM} hat sich die Leistungsfähigkeit moderner \ac{OCR}-Ansätze deutlich erhöht. \ac{DL}-Modelle können komplexe Layouts, variable Schriftarten und schwierige Bildbedingungen robuster verarbeiten und gleichzeitig sprach- oder domänenspezifische Anpassungen erleichtern \autocites{greif2025}{veniga2024}.
+
+Die Verarbeitung gliedert sich in folgende Schritte:
+\begin{enumerate}
+	\item \textbf{Pre-Processing}: Bildvorverarbeitung zur Normalisierung von Auflösung, Kontrast und Farbinformationen.
+	\item \textbf{Text-Detection (CRAFT)}: Das \emph{Character Region Awareness for Text Detection}-Modell lokalisiert Textregionen präzise, indem es sowohl Zeichen- als auch Wortebeneninformationen nutzt \autocite{baek2019characterregionawarenesstext}. Alternativ können auch andere Detektionsmodelle eingesetzt werden.
+	\item \textbf{Mid-Processing}: Normalisierung und Transformation der erkannten Textregionen, um sie optimal für die Erkennung vorzubereiten.
+	\item \textbf{Text-Recognition}: Die \emph{Convolutional Recurrent Neural Network}-Architektur (CRNN) kombiniert Convolutional Neural Networks (z. B. ResNet oder VGG) zur Merkmalsextraktion mit Long Short-Term Memory (LSTM) zur Sequenzmodellierung und einer \emph{Connectionist Temporal Classification} (CTC) als Ausgabeschicht \autocite{shi2015endtoendtrainableneuralnetwork}.
+	\item \textbf{Decoding (Greedy Decoder)}: Direkte Umwandlung der Modellwahrscheinlichkeiten in Text. Alternativ können andere Decoder wie \emph{Beam Search} eingesetzt werden, um die Genauigkeit zu erhöhen.
+	\item \textbf{Post-Processing}: Korrektur typischer \ac{OCR}-Fehler und Konsistenzprüfung, etwa durch Abgleich mit Sprach- oder Domänenwörterbüchern.
+\end{enumerate}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{img/easyocr_framework.jpeg}
+	\caption{Ablauf des EasyOCR-Frameworks \autocite{jaidedai_easyocr}}
+	\label{fig:easyocr_framework}
+\end{figure}
+
+Im Vergleich zu Tesseract bietet EasyOCR durch den Einsatz tiefer neuronaler Netze eine höhere Robustheit gegenüber variabler Bildqualität und komplexen LayoutS.~Die modulare Architektur ermöglicht zudem die gezielte Anpassung einzelner Komponenten an spezifische Sprachen oder Anwendungsfälle. Diese Flexibilität ist insbesondere im Audit-Kontext wertvoll, wo Dokumente oft in unterschiedlichen Formaten, Auflösungen und Layoutstrukturen vorliegen.
+
+Über klassische \ac{DL}-\ac{OCR} hinaus ermöglichen aktuelle multimodale \acp{LLM} wie Gemini~2.5 oder Qwen3 die direkte Kombination von Bild- und Textverständnis \autocites{deepmind_gemini2.5_2025}{qwen3_blog}. Diese Systeme können \ac{OCR}, Layout-Analyse und semantische Interpretation in einem einzigen Verarbeitungsschritt durchführen \autocites{liu2024}. Dadurch wird es möglich, nicht nur reinen Text, sondern auch dessen Bedeutung im Kontext komplexer Auditdokumente unmittelbar zu erfassen.
+
+\section{Technologische Grundlagen von Large Language Modellen}
+
+\subsection{Machine Learning}
+\label{sec:ml}
+
+\ac{ML} ist ein Teilgebiet der \ac{KI}, das es Systemen ermöglicht, aus vorhandenen Daten zu lernen und auf dieser Grundlage Entscheidungen oder Vorhersagen zu treffen, ohne explizit dafür programmiert zu sein. Ziel ist es, Algorithmen zu entwickeln, die Muster und Zusammenhänge in Daten erkennen und auf unbekannte Eingaben anwenden können \autocite[S.~686~ff.]{Janiesch2021}.
+
+Grundsätzlich lassen sich drei Hauptparadigmen unterscheiden:
+\begin{itemize}
+	\item \textbf{Supervised Learning}: Modelle werden mit Eingabe-Ausgabe-Paaren trainiert und lernen eine Abbildungsfunktion, um Abweichungen zwischen Vorhersagen und tatsächlichen Werten zu minimieren (siehe Abbildung~\ref{fig:ml_ablauf}). \autocite{Wuttke2023}
+	\item \textbf{Unsupervised Learning}: Modelle erhalten unstrukturierte oder unlabeled Daten und identifizieren eigenständig Muster oder Strukturen, z. B. durch Clustering oder Dimensionsreduktion \autocites[][S.~80718--80720]{9072123}[][S.~3~ff.]{Zhang2018Local}.
+	\item \textbf{Reinforcement Learning}: Ein Agent interagiert mit einer Umgebung, erhält Belohnungen oder Strafen und optimiert seine Strategie, um den kumulativen Nutzen zu maximieren.
+\end{itemize}
+
+Das Training eines \ac{ML}-Modells erfolgt iterativ: Der Algorithmus passt seine internen Parameter so an, dass die Abweichung zwischen Vorhersage und Referenzwert minimiert wird. Verfahren wie Regularisierung, Cross-Validation oder Dropout werden eingesetzt, um eine Überanpassung (Overfitting) zu vermeiden und die Generalisierungsfähigkeit zu erhöhen \autocite[S.~39--47]{Hechler2023}.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=Latex]
+
+		\begin{scope}[local bounding box=core]
+			\coordinate (C) at (0,0);
+			\def\sep{2.15cm}
+
+			\node[block, text width=3.0cm, minimum height=1.0cm, anchor=center]
+			(train) at ($(C)+(-\sep,0)$) {Modelltraining};
+
+			\node[block, text width=3.0cm, minimum height=1.0cm, anchor=center]
+			(model) at ($(C)+(\sep,0)$) {KI-Software\\("Modell")};
+
+			\draw[->, shorten >=5pt, shorten <=5pt] (train) -- (model);
+
+			\node[align=left, anchor=north west, text width=3.0cm]
+			at ([yshift=-1.8mm]train.south west) {\footnotesize
+				$\bullet$ Zusammenhänge\\
+				$\bullet$ Muster\\
+				$\bullet$ Abhängigkeiten
+			};
+
+			\node[above=0.55cm of model] (neu) {Neue Daten};
+			\draw[->, shorten >=4pt] (neu) -- (model.north);
+		\end{scope}
+
+		\node[overlay, anchor=east] (merk) at ($(train.west)+(-1.0cm, 10pt)$) {Merkmale};
+		\node[overlay, anchor=east] (ziel) at ($(train.west)+(-1.0cm,-10pt)$) {Zielvariable};
+		\draw[overlay, ->, shorten >=4pt, shorten <=4pt] (merk.east) -- ([yshift= 3pt]train.west);
+		\draw[overlay, ->, shorten >=4pt, shorten <=4pt] (ziel.east) -- ([yshift=-3pt]train.west);
+
+		\node[overlay, align=left, right=1.2cm of model, text width=3.4cm] (pred) {Vorhersage};
+		\draw[overlay, ->, shorten >=5pt, shorten <=5pt] (model.east) -- (pred.west);
+
+		\useasboundingbox (core.north west) rectangle (core.south east);
+
+	\end{tikzpicture}
+	\caption{Machine Learning Ablauf}
+	\label{fig:ml_ablauf}
+\end{figure}
+
+\subsection{Deep Learning und neuronale Netzwerke}
+\label{sec:dl}
+
+\ac{DL} ist ein Teilbereich des maschinellen Lernens, der auf tiefgeschichteten künstlichen neuronalen Netzen basiert. Diese Netze bestehen aus einer Eingabeschicht, mehreren verborgenen Schichten und einer Ausgabeschicht \autocite{Krannig2020}. Im Gegensatz zu klassischen \ac{ML}-Verfahren, die häufig auf manuell entwickelten Merkmalen beruhen, lernen \ac{DL}-Modelle relevante Merkmale direkt aus den Rohdaten.
+
+Die Eingabeschicht repräsentiert die einzelnen Merkmale der Daten. In den verborgenen Schichten werden diese Eingaben durch gewichtete Verbindungen transformiert und mithilfe nichtlinearer Aktivierungsfunktionen weiterverarbeitet. Jede zusätzliche Schicht ermöglicht die Erfassung komplexerer Muster. Die Ausgabeschicht transformiert die erlernten Merkmale in eine problemangepasste Ausgabe, beispielsweise Wahrscheinlichkeiten für verschiedene Klassen \autocite[85--117]{Schmidhuber2015}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{img/grafik_deep_learning_neuronale_netze.jpg}
+	\caption{Architektur eines tiefen neuronalen Netzwerks \autocite{Krannig2020}}
+	\label{fig:deep_learning_architecture}
+\end{figure}
+
+Die Optimierung erfolgt mittels Backpropagation und Gradientenverfahren wie dem Stochastic Gradient Descent. Dabei werden die Gewichte iterativ so angepasst, dass der Fehler zwischen Vorhersage und Referenz minimiert wird \autocite[436--444]{LeCun2015}. Diese Fähigkeit zur automatischen Merkmalsextraktion und -optimierung macht \ac{DL} besonders geeignet für die Verarbeitung unstrukturierter Daten wie Text, Bilder oder Audio.
+
+Die hier beschriebenen Konzepte bilden die methodische Grundlage für moderne \acp{LLM}, die auf Transformer-Architekturen aufbauen und in Abschnitt~\ref{sec:llm} behandelt werden.
+
+\subsection{Generative KI und Large Language Models}
+\label{sec:llm}
+
+Generative \ac{KI} bezeichnet Modelle, die aus bestehenden Datenverteilungen lernen, um neue, ähnliche Daten zu erzeugen. Im Gegensatz zu diskriminativen Verfahren, die auf Klassifikation oder Vorhersage abzielen, modellieren generative Ansätze die zugrunde liegende Wahrscheinlichkeitsverteilung der Daten. Beispiele hierfür sind \acp{GAN} \autocite{goodfellow2014generativeadversarialnetworks} und \acp{VAE} \autocite{kingma2022autoencodingvariationalbayes}. Während \acp{GAN} auf dem Zusammenspiel von Generator und Diskriminator beruhen, die in einem kompetitiven Trainingsprozess stetig realistischer werdende Ausgaben erzeugen, lernen \acp{VAE} eine latente Repräsentation der Daten und projizieren diese über einen Decoder zurück in den Datenraum.
+
+\acp{LLM} stellen eine spezialisierte Ausprägung generativer \ac{KI} dar, die auf Textverarbeitung fokussiert ist. Moderne Modelle wie GPT oder Qwen basieren auf der Transformer-Architektur, deren Schlüsselkomponenten Selbst-Attention und Positional Encoding sind. Selbst-Attention erlaubt es, den semantischen Zusammenhang zwischen beliebigen Token innerhalb einer Sequenz zu erfassen, während Positional Encoding die Reihenfolgeinformation in die Repräsentation einbringt.
+
+Das Training eines \ac{LLM} erfolgt typischerweise in zwei Phasen:
+\begin{enumerate}
+    \item \textbf{Pre-Training}: Das Modell wird auf großen, domänenübergreifenden Textkorpora trainiert, um allgemeine Sprachmuster und Weltwissen zu erlernen. Zentrale Schritte in der Datenvorbereitung sind die Tokenisierung (z. B. Byte-Pair Encoding oder WordPiece) und das Segmentieren längerer Texte in verarbeitbare Abschnitte (Chunking), um architekturbedingte Längenbeschränkungen einzuhalten \autocite[Kap.~2,~6]{jm3}.
+    \item \textbf{Fine-Tuning}: Spezifische Aufgaben oder Domänen werden durch weiteres Training auf kleineren, spezialisierten Datensätzen adressiert, um die im Pre-Training erworbenen Fähigkeiten auf konkrete Anwendungsfälle zu übertragen.
+\end{enumerate}
+
+Die Leistungsfähigkeit aktueller \acp{LLM} resultiert aus ihrer hohen Parameterzahl, die es erlaubt, komplexe semantische Strukturen zu erfassen und kontextabhängige, kohärente Ausgaben zu generieren \autocite{brown2020languagemodelsfewshotlearners}.
+
+\subsection{Embeddings und Retrieval-Augmented Generation}
+
+Embeddings sind dichte Vektorrepräsentationen diskreter Einheiten (z. B. Wörter, Sätze oder Dokumente) in einem kontinuierlichen Vektorraum. Ihre räumliche Nähe spiegelt semantische Ähnlichkeiten wider \autocite[S.~436--441]{LeCun2015}. Für die Speicherung und Suche großer Embedding-Mengen werden häufig \ac{ANN}-Verfahren eingesetzt, um semantisch ähnliche Vektoren effizient zu finden \autocite{andoni2018approximatenearestneighborsearch}.
+
+\ac{RAG} kombiniert Information-Retrieval-Methoden mit generativen Sprachmodellen. Der Ablauf umfasst drei Schritte:
+\begin{enumerate}
+    \item \textbf{Anfrage-Embedding}: Die Eingabe wird in einen hochdimensionalen Vektor transformiert.
+    \item \textbf{Retrieval}: Mithilfe von \ac{ANN}-Suche werden die semantisch relevantesten Vektoren aus einer externen Wissensbasis abgerufen.
+    \item \textbf{Generierung}: Das generative Modell erzeugt eine Antwort, die sowohl internes Sprachwissen als auch die abgerufenen Informationen integriert \autocite{lewis2021retrievalaugmentedgenerationknowledgeintensivenlp}.
+\end{enumerate}
+
+Ein wesentlicher Vorteil von \ac{RAG} liegt in der Möglichkeit, aktuelles und domänenspezifisches Wissen dynamisch einzubinden. Dies erhöht die Relevanz und Genauigkeit der Antworten im Vergleich zu rein statisch trainierten Modellen. Abbildung~\ref{fig:rag_schema} zeigt den schematischen Aufbau.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{img/RAG.jpg}
+    \caption{Architektur eines Retrieval-Augmented-Generation-Systems \autocite{RAG-Bild}}
+    \label{fig:rag_schema}
+\end{figure}
+
+\section{Evaluationsmetriken und -methoden}
+
+\subsection{Levenshtein-Distanz und OCR-Qualitätsmessung}
+\label{sec:levenshtein_cer}
+
+Die Qualität von \ac{OCR}-Ergebnissen wird häufig durch Distanzmaße zwischen dem erkannten Text und einer fehlerfreien Referenz (\ac{GT}) quantifiziert. Eines der etabliertesten Verfahren ist die \emph{Levenshtein-Distanz} \autocite{Schulz2002}, die die minimale Anzahl an Einfüge-, Lösch- und Ersetzoperationen bestimmt, die erforderlich sind, um eine Zeichenkette in eine andere zu transformieren. 
+
+Seien \(a\) und \(b\) zwei Zeichenketten mit den Längen \(m\) und \(n\). Die Levenshtein-Distanz \(D(m,n)\) wird rekursiv definiert als
+\begin{equation}
+    D(i,j) = \min\!\begin{cases}
+        D(i-1,j) + w_{\mathrm{del}}, \\[4pt]
+        D(i,j-1) + w_{\mathrm{ins}}, \\[4pt]
+        D(i-1,j-1) + \delta
+    \end{cases}
+\end{equation}
+mit den Anfangsbedingungen \(D(i,0) = i \cdot w_{\mathrm{del}}\) und \(D(0,j) = j \cdot w_{\mathrm{ins}}\). Dabei gilt \(\delta = 0\), falls \(a_i = b_j\), andernfalls \(\delta = w_{\mathrm{sub}}\). Standardmäßig werden gleiche Gewichte \((w_{\mathrm{ins}},w_{\mathrm{del}},w_{\mathrm{sub}}) = (1,1,1)\) verwendet, sodass jede Operation denselben Beitrag leistet. 
+
+Die Berechnung kann effizient mittels dynamischer Programmierung erfolgen, wobei für jedes Präfix von \(a\) und \(b\) die minimalen Umwandlungskosten bestimmt werden. Bibliotheken wie \emph{Levenshtein} oder \emph{RapidFuzz} stellen dafür hochoptimierte Implementierungen bereit \autocite{rapidfuzz_levenshtein}.
+
+Aus der Levenshtein-Distanz lässt sich die Zeichenfehlerrate (\ac{CER}) ableiten, die das Verhältnis der minimal erforderlichen Bearbeitungsoperationen zur Länge des Referenztexts angibt:
+\begin{equation}
+    \mathrm{CER} = \frac{\mathrm{distance}(T_{\mathrm{OCR}}, T_{\mathrm{ref}})}{|T_{\mathrm{ref}}|}
+\end{equation}
+wobei \(T_{\mathrm{OCR}}\) der durch die \ac{OCR} erkannte Text und \(T_{\mathrm{ref}}\) der \ac{GT}-Text ist. Die \ac{CER} stellt eine normierte Kennzahl dar und ermöglicht damit den direkten Vergleich von Texten unterschiedlicher Länge. Eine niedrige \ac{CER} ist insbesondere im Audit-Kontext essenziell, da fehlerhafte Zeichenerkennung zu Fehlinterpretationen von Richtlinien, Prozessen oder Kennzahlen führen kann.
+
+\subsection{Bewertungskriterien für Chatbots}
+
+Zur systematischen Evaluierung von Chatbots haben sich in der Forschung verschiedene Metriken etabliert. Häufig werden aus der Klassifikation bekannte Kennzahlen wie Genauigkeit (Accuracy), Präzision (Precision) und Trefferquote (Recall) verwendet, um die Korrektheit und Vollständigkeit der erzeugten Antworten zu messen. Während die Präzision den Anteil der korrekt erkannten relevanten Antworten an allen als relevant klassifizierten Antworten beschreibt, erfasst die Trefferquote, wie viele der tatsächlich relevanten Antworten vom Modell identifiziert wurden. Das harmonische Mittel dieser beiden Größen wird als F-Metrik bezeichnet und ermöglicht eine ausgewogene Gesamtbewertung, insbesondere bei unausgeglichenen Klassenverteilungen \autocite{llm_eval_metrics_medium}.
+
+Neben diesen klassischen Kennzahlen kommen auch inhaltsbasierte Vergleichsmetriken wie BLEU oder ROUGE zum Einsatz, die den Grad der Übereinstimmung zwischen generierten Antworten und Referenztexten auf Basis von N-Gram-Überlappungen messen \autocite{llm_eval_wandb}. Für die Beurteilung der Dialogqualität werden darüber hinaus Aspekte wie Kohärenz, Konsistenz und die Angemessenheit des Antwortstils berücksichtigt, die sowohl automatisiert als auch durch menschliche Bewertung erfasst werden können \autocite{mehri2022dialogue_eval}. 
+
+Speziell für LLM-basierte Chatbots haben sich End-to-End-Benchmarking-Ansätze etabliert, bei denen semantische Ähnlichkeitsmetriken, häufig auf Basis von Embeddings und Cosine Similarity, genutzt werden, um die inhaltliche Nähe zwischen generierten Antworten und Referenzlösungen zu quantifizieren \autocite{zheng2023llm_benchmark}.
+
+\section{Rechtliche und organisatorische Rahmenbedingungen}
+
+Die Einhaltung rechtlicher und organisatorischer Vorgaben ist ein zentraler Aspekt beim Einsatz von \ac{KI}-Systemen im Unternehmensumfeld. Dies gilt insbesondere im Audit-Kontext, da hier häufig mit sensiblen und vertraulichen Informationen gearbeitet wird, deren Verarbeitung strengen Datenschutz- und Sicherheitsanforderungen unterliegt. Neben gesetzlichen Regelwerken wie der \ac{DSGVO} und dem \ac{EU} AI Act müssen interne Richtlinien berücksichtigt werden, die sowohl die Integrität der Prüfungsergebnisse als auch die Vertraulichkeit der zugrunde liegenden Daten sicherstellen. Eine Missachtung dieser Anforderungen kann nicht nur rechtliche Konsequenzen nach sich ziehen, sondern auch das Vertrauen in die Audit-Abteilung und ihre Prozesse nachhaltig beeinträchtigen. Vor diesem Hintergrund ist eine fundierte Kenntnis der regulatorischen und organisatorischen Rahmenbedingungen unerlässlich, um \ac{KI}-Anwendungen in diesem sensiblen Umfeld rechtskonform, sicher und effektiv zu gestalten.
+
+
+\subsection{Regulatorische Anforderungen}
+
+Die Entwicklung und der Einsatz von \ac{KI}-Systemen unterliegen in der \ac{EU} zunehmend klar definierten regulatorischen Vorgaben. Zentrale Prinzipien einer verantwortungsvollen \ac{KI}-Gov\-er\-nance umfassen Transparenz, Fairness, Datenschutz, Sicherheit sowie die Wahrung grundlegender menschlicher Werte \autocite{Lorenz2021}. Transparenz erfordert, dass die Funktionsweise und Entscheidungsfindung eines \ac{KI}-Systems für Nutzer und Aufsichtsbehörden nachvollziehbar sind. Hierzu zählt die Offenlegung relevanter Informationen zu Datenverarbeitungsprozessen und eingesetzten Entscheidungsmechanismen. Fairness bezieht sich auf den Anspruch, systematische Verzerrungen und Diskriminierungen zu vermeiden, sodass alle betroffenen Personen gleichbehandelt werden. Datenschutz impliziert die Einhaltung geltender Datenschutzgesetze und den Schutz personenbezogener Daten vor unbefugtem Zugriff oder missbräuchlicher Verarbeitung. Sicherheit bedeutet, dass \ac{KI}-Systeme robust gegenüber Manipulationen, Angriffen und unbeabsichtigten Fehlfunktionen ausgelegt sind. Schließlich stellt die Orientierung an menschlichen Werten sicher, dass der Einsatz von \ac{KI} mit ethischen Grundsätzen und gesellschaftlichen Interessen im Einklang steht.
+
+Der \ac{EU} AI Act stellt den ersten umfassenden Rechtsrahmen für die Entwicklung, Inverkehrbringung und Nutzung von \ac{KI}-Systemen in der \ac{EU} dar und verfolgt einen risikobasierten Ansatz \autocite{EP2024}. Ziel ist es, die Entwicklung vertrauenswürdiger und menschenzentrierter \ac{KI} zu fördern, während gleichzeitig ein hohes Schutzniveau für Gesundheit, Sicherheit und Grundrechte gewährleistet wird. Hierzu werden \ac{KI}-Systeme nach ihrem Risikopotenzial klassifiziert. Hochrisiko-Systeme, etwa im Gesundheitswesen, in der Strafverfolgung oder im Justizbereich, unterliegen strengen Anforderungen hinsichtlich Genauigkeit, Robustheit, Transparenz und Nachvollziehbarkeit. Der Act enthält zudem klare Verbote für bestimmte Anwendungen, die als unvereinbar mit den europäischen Werten und Grundrechten gelten. Dazu gehören unter anderem Systeme zur verdeckten Echtzeit-Biometrieerkennung im öffentlichen Raum oder Technologien, die menschliches Verhalten in manipulativer Weise beeinflussen.
+
+Ein wesentliches Element des \ac{EU} AI Act ist die Verpflichtung zu umfassender Dokumentation und Berichtserstattung. Betreiber müssen technische Unterlagen vorhalten, die die Funktionsweise, den Trainingsdatensatz, die Entscheidungslogik sowie die Risikobewertung des Systems nachvollziehbar machen. Darüber hinaus bestehen Informationspflichten gegenüber Nutzern, die sicherstellen, dass erkennbar ist, wann eine Interaktion mit einem \ac{KI}-System erfolgt und auf welcher Grundlage Entscheidungen getroffen werden. Diese Maßnahmen sollen nicht nur den Verbraucherschutz stärken, sondern auch die technische Überprüfbarkeit und Haftbarkeit von \ac{KI}-Anwendungen sicherstellen.
+
+\subsection{Datenschutz und Governance in Unternehmen}
+
+Die Integration von \ac{KI}-Systemen in betriebliche Prozesse eröffnet sowohl Chancen als auch Risiken. Einerseits können datengetriebene Modelle Effizienzgewinne realisieren, Arbeitsabläufe optimieren und innovative Dienstleistungen ermöglichen. Andererseits gehen mit der Sammlung, Verarbeitung und Analyse großer Datenmengen erhebliche Herausforderungen für den Datenschutz einher. Moderne \ac{KI}-Systeme sind in der Lage, durch fortlaufendes Training und komplexe Analyseverfahren detaillierte Nutzerprofile zu erstellen und Verhaltensmuster präzise vorherzusagen. Dies kann zwar zu einer verbesserten Personalisierung von Diensten führen, birgt jedoch das Risiko einer Beeinträchtigung der informationellen Selbstbestimmung \autocite{Conrad2017}.
+
+Die rechtlichen Rahmenbedingungen werden in der \ac{EU} primär durch die \ac{DSGVO} definiert, die strenge Anforderungen an die Rechtmäßigkeit, Transparenz und Zweckbindung der Datenverarbeitung stellt. Im Kontext von \ac{KI} erfordert dies nicht nur die Einhaltung technischer und organisatorischer Schutzmaßnahmen, sondern auch die Bewertung der Auswirkungen auf die Privatsphäre durch Verfahren wie die Datenschutz-Fol\-gen\-ab\-schätz\-ung. Spezifische Herausforderungen ergeben sich aus der dynamischen Anpassungsfähigkeit selbstlernender Systeme, die zu einer Verarbeitung personenbezogener Daten in neuen, ursprünglich nicht vorhergesehenen Kontexten führen können \autocite{Glaeser2023}. Unternehmen müssen daher Governance-Strukturen etablieren, die eine kontinuierliche Überprüfung der eingesetzten \ac{KI}-Anwendungen gewährleisten, Risiken frühzeitig identifizieren und sicherstellen, dass sowohl gesetzliche Vorgaben als auch interne Compliance-Anforderungen dauerhaft eingehalten werden.

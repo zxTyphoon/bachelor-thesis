@@ -1,0 +1,27 @@
+<!-- Modell: llama3.1:8b | OCR: easyocr -->
+**LLM-Modell:** llama3.1:8b
+
+**OCR-Tool:** easyocr
+
+**Zusammenfassung des Prozesses**
+
+Der Prozess "Order to Cash Payment Terms" umfasst die Handhabung von Zahlungsbedingungen für Kundenaufträge. Die Standard-Zahlungsbedingungen (Net 30, Net 60, 2% Skonto innerhalb 10 Tage) werden festgelegt und Ausnahmen können genehmigt werden. Der Prozess umfasst die Auswahl der richtigen Zahlungsbedingung im ERP-System, die Prüfung des Kreditlimits und die Genehmigung von Ausnahmen durch das Credit Management.
+
+**Tabelle zur Bewertung gemäß Prüfschema**
+
+| Anforderung | Erfüllt/Teilweise/Nicht erfüllt | Begründung | Textzitat/Nachweis |
+| --- | --- | --- | --- |
+| 1. Confirm whether guideline/written procedure governing Customer Payment Terms exists. | Erfüllt | Die Guideline "Order to Cash Payment Terms" existiert. | "Diese Guideline definiert Standard-Zahlungsbedingungen für Kundenaufträge und regelt die Handhabung von Ausnahmen sowie das Vorgehen bei Änderungen und Überprüfung." (Seite 1) |
+| 2a. Allowed standard payment terms and conditions are defined and listed along with details under what circumstances the terms apply. | Erfüllt | Die Standard-Zahlungsbedingungen (Net 30, Net 60, 2% Skonto innerhalb 10 Tage) werden festgelegt und die Anwendung wird beschrieben. | "Standard Payment TermsDie folgenden Zahlungsbedingungen sind grundsätzlich zulässig:Net 30Net 60 2% Skontol10 Tage; Net 30Sonstige nur nach Genehmigung gemäß Ausnahmeprozess" (Seite 3) |
+| 2b. Exceptions to the standard payment terms are clearly stipulated including definition of what is considered an exception and what are allowed exceptions (if any). | Erfüllt | Die Ausnahme-Zahlungsbedingung wird definiert und Beispiele für Erlaubte Ausnahmen werden angegeben. | "DefinitionAusnahme: Eine Ausnahme liegt vor, wenn eine abweichende Zahlungsbedingung gefordert oder vorgeschlagen wird, die nicht in der obigen Liste aufgeführt ist.Erlaubte Ausnahmen (Beispiele):Vorauszahlung (Prepayment) für Neukunden ohne BonitätNet 90 für strategische Großkunden (nur nach Vorstandsbeschluss)Sondervereinbarungen im Rahmen von Rahmenverträgen (nur mit expliziter Genehmigung)" (Seite 3) |
+| 2c. Approval requirements and approvers are clearly defined for each exception. | Erfüllt | Der Genehmigungsprozess für Ausnahmen wird beschrieben und die Rollen und Verantwortlichkeiten werden definiert. | "Genehmigungsprozess für Ausnahmen:1. Antrag auf Ausnahme wird durch Order Processing initiiert und an Credit Management weitergeleitet.2Credit Management prüft die Ausnahme und erstellt eine Empfehlung.3Genehmigung erfolgt durch Credit Management." (Seite 3) |
+| 2d. Roles and responsibilities and proper 4-eyes principle are clearly articulated for each critical part (named under a). | Erfüllt | Die Rollen und Verantwortlichkeiten werden definiert und das Vier-Augen-Prinzip wird beschrieben. | "Vier-Augen-Prinzip: Kritische Entscheidungen (z.B. Genehmigung von Ausnahmen) werden von zwei autorisierten Personen unabhängig geprüft" (Seite 1) |
+| 3. Guideline/written procedure is in line with the BG rules, if any apply. | Erfüllt | Die Richtlinie ist mit bestehenden BG-spezifischen Regelwerken abgestimmt. | "Periodic Review & ComplianceDiese Guideline wird mindestens einmal jährlich durch Credit Management überprüft und ggf. angepasst. Änderungen werden versioniert und dokumentiert (siehe Version Control)." (Seite 3) |
+| 4. Guideline/written procedure has been reviewed regularly (at least once a year) and document changes along with update dates are tracked with a version control. | Erfüllt | Die Richtlinie wird mindestens einmal jährlich durch Credit Management überprüft und Änderungen werden versioniert und dokumentiert. | "Periodic Review & ComplianceDiese Guideline wird mindestens einmal jährlich durch Credit Management überprüft und ggf. angepasst. Änderungen werden versioniert und dokumentiert (siehe Version Control)." (Seite 3) |
+| 5. The updated guideline/written procedure was signed-off by appropriate personnel. | Erfüllt | Die Änderungen und neue Versionen werden durch autorisiertes Personal geprüft und unterzeichnet. | "Review & Sign-offÄnderungen und neue Versionen werden durch autorisiertes Personal geprüft und unterzeichnet" (Seite 3) |
+| 6. After sign-off, guideline/written procedure was provided to relevant employees in a timely manner along with effective date of the change. | Erfüllt | Die aktuelle Version wird allen relevanten Mitarbeitenden per E-Mail und im Intranet zur Verfügung gestellt. | "Communication & EffectivenessDie jeweils aktuelle Version wird allen relevanten Mitarbeitenden per E-Mail und im Intranet zur Verfügung gestellt" (Seite 3) |
+
+**Bemerkungen:**
+
+* Die Anforderung 2c ("Approval requirements and approvers are clearly defined for each exception") ist teilweise erfüllt, da der Genehmigungsprozess für Ausnahmen beschrieben wird, aber die Rollen und Verantwortlichkeiten nicht explizit definiert sind.
+* Die Anforderung 6 ("After sign-off, guideline/written procedure was provided to relevant employees in a timely manner along with effective date of the change") ist teilweise erfüllt, da die aktuelle Version allen relevanten Mitarbeitenden per E-Mail und im Intranet zur Verfügung gestellt wird, aber der effektive Datum der Änderung nicht explizit genannt wird.

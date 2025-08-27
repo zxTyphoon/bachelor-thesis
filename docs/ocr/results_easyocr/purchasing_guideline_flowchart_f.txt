@@ -1,0 +1,90 @@
+
+
+--- Seite 1 ---
+
+Purchasing Guideline (Flowchart)
+Purpose
+Diese Richtlinie definiert die Mindestanforderungen für den gesamten Beschaffungsprozess von Waren und Dienstleistungen; einschließlich Pflicht zur Nutzung von Bestellanforderungen (Purchase Requisitions) und Bestellungen (Purchase Orders; POs)  Ausnahmen; Genehmigungsregeln und Compliance-Anforderungen.
+Scope
+Gilt für alle Geschäftseinheiten und Business Groups (BGs) der Freudenberg-Gruppe weltweit. Vorgaben sind mit der IFRS- und BG-Guideline abgestimmt.
+Definitions
+Purchase Requisition (BANF): Interne Bedarfsmeldung zur Einleitung des Beschaffungsprozesses Purchase Order (PO): Verbindliche Bestellung gegenüber dem Lieferanten Non-PO Purchase: Ausnahme; Z.B. bei Notfällen; Einzelgenehmigung durch Bereichsleitung notwendig 3-Quote-Rule: Vergleich von mindestens drei Angeboten bei Beschaffung ab 5 k € 4-Augen-Prinzip: Jede PO sowie Änderungen daran müssen von zwei autorisierten Mitarbeitenden geprüft und freigegeben werden
+Version Control
+Genehmigt von
+Version
+Datum
+Änderungen
+Autor
+S.
+1.0
+01.07.2024
+Erstversion
+A. Beispiel
+Mustermann
+
+--- Seite 2 ---
+
+Genehmigt von
+Version
+Datum
+Änderungen
+Autor
+Ergänzung Compliance und Non- PO Prozess
+S. Mustermann
+1.1
+29.07.2025
+B. Prüfer
+Responsibilities
+Rolle
+Aufgabe
+Bedarfsträger
+Erfassung des Bedarfs, ggf. Lieferantenvorschlag
+Erstellung von RFQs und POs, Angebotsvergleich; Compliance-Checks, Überwachung offener POs
+Buyer
+Commodity Manager
+Vertragsverhandlung; Genehmigung ab 10 k €, Auswahl von Rahmenverträgen
+Quality
+Lieferantenaudit; ESG-Bewertung
+Bereichsleitung
+Genehmigung von Non-PO Käufen und von Ausnahmen
+Procedure
+Das nachfolgende Flowchart zeigt alle kritischen Schritte des Beschaffungsprozesses:
+
+--- Seite 3 ---
+
+Bedarfsermittlung über Purchase Requisition / BANF im SAP SRM System
+Non-PO-Fall?
+Nein
+RFQ an mindestens drei Lieferanten; ab 5k Euro 3 - Quote-Rule
+TCO-Angebotsvergleich durch Buyer; Rahmenverträge bevorzugt
+Konfliktprüfung durch Selbstdeklaration und System vor Bestellung
+ESG-Bewertung für kritische Lieferanten notwendig?
+Begründung für Non-PO schriftlich dokumentieren
+Nein
+Genehmigung durch Bereichsleitung nach Vier - Augen-Prinzip
+Lieferant macht ESG Self Assessment
+ESG-Bewertung entfällt
+
+--- Seite 4 ---
+
+PO im System erstellen
+Sanktionslistenprüfung
+Freigabe nach Berechtigungsmatrix: Buyer bis 10k Euro, Commodity Manager ab 1Ok Euro
+Freigabe mit Vier-Augen- Prinzip; gilt auch für Änderungen
+STCs abweichend?
+Nein
+Abweichung begründen, Genehmigung durch Bereichsleitung
+STCs Standard
+PO an Lieferanten senden
+Monitoring offener Bestellungen monatlich
+Alle Schritte und Freigaben im System dokumentieren
+Richtlinie ist BG- und IFRS - konform
+Verzögerung?
+Nein
+
+--- Seite 5 ---
+
+Team-Rücksprache, Maßnahmen je nach Situation
+Warenempfang , Abschluss
+Richtlinie mindestens jährlich prüfen und ggf. aktualisieren
+Veröffentlichung im Intranet, Mitarbeitende Per E-Mail informieren
