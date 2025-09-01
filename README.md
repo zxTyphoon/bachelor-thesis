@@ -1,5 +1,3 @@
-# Evaluation of LLM-based OCR and Document Analysis Tools for Auditing Documents
-
 Dieses Repository enthält die Materialien, Skripte und Dokumentationen zur Bachelorarbeit  
 **„Evaluation LLM-basierter OCR- und Dokumentanalyse-Tools zur Verarbeitung von Dokumenten im Audit-Umfeld“**  
 von Sean Tyler Straub, DHBW Mannheim, 2025.
@@ -55,7 +53,7 @@ Results show that modern open-source models can achieve up to 92.7% accuracy in 
 Bachelor of Science in Business Informatics (Software Engineering), DHBW Mannheim, 2025  
 Freudenberg Corporate IT  
 
-GitHub: [@zxTyphoon](https://github.com/zxTyphoon)  
+GitHub: [zxTyphoon](https://github.com/zxTyphoon)  
 LinkedIn: [Sean Tyler Straub](https://www.linkedin.com/in/sean-tyler-straub/)  
 
 ---
