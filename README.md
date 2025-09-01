@@ -1,5 +1,5 @@
 Dieses Repository enthält die Materialien, Skripte und Dokumentationen zur Bachelorarbeit  
-**„Evaluation LLM-basierter OCR- und Dokumentanalyse-Tools zur Verarbeitung von Dokumenten im Audit-Umfeld“**  
+### „Evaluation LLM-basierter OCR- und Dokumentanalyse-Tools zur Verarbeitung von Dokumenten im Audit-Umfeld“
 von Sean Tyler Straub, DHBW Mannheim, 2025.
 
 ---
